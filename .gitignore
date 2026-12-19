@@ -1,0 +1,23 @@
+# Datos que no se redistribuyen (los baja o los genera code/run_all.R)
+data/raw/alsan_2015/
+data/raw/who_2015/*.pdf
+data/analysis/tsetse_*.csv
+
+# Resultados que genera code/run_all.R. El informe que se publica es docs/informe.pdf
+output/results.rds
+output/figures/
+output/informe.pdf
+
+# R, RStudio y LaTeX
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+*.aux
+*.log
+*.out
+Rplots.pdf
+
+# Sistema
+.DS_Store
+Thumbs.db

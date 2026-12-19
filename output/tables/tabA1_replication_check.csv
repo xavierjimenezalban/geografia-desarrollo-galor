@@ -1,0 +1,37 @@
+"study","key","group","published","published_se","replicated","replicated_se","match"
+"Alsan, tabla 1","animals","Clima",-0.2160093,0.0436312,-0.2160093,0.04363116,TRUE
+"Alsan, tabla 1","female_ag","Clima",0.2543645,0.0528191,0.2543645,0.05281906,TRUE
+"Alsan, tabla 1","intensive","Clima",-0.0917849,0.0276983,-0.09178488,0.02769832,TRUE
+"Alsan, tabla 1","plow","Clima",-0.05221,0.0208575,-0.05220996,0.02085753,TRUE
+"Alsan, tabla 1","slavery_indigenous","Clima",0.0953433,0.0398119,0.09534334,0.03981193,TRUE
+"Alsan, tabla 1","central","Clima",-0.0583836,0.0347086,-0.05838365,0.03470859,TRUE
+"Alsan, tabla 1","ln_popd_murdock","Clima",-0.8803215,0.2716524,-0.8803215,0.2716524,TRUE
+"Alsan, tabla 1","animals","Todos los controles",-0.2309747,0.0422335,-0.2309747,0.04223354,TRUE
+"Alsan, tabla 1","female_ag","Todos los controles",0.2057074,0.0603678,0.2057074,0.06036784,TRUE
+"Alsan, tabla 1","intensive","Todos los controles",-0.0904783,0.0275301,-0.09047834,0.02753015,TRUE
+"Alsan, tabla 1","plow","Todos los controles",-0.0572125,0.0225531,-0.0572125,0.0225531,TRUE
+"Alsan, tabla 1","slavery_indigenous","Todos los controles",0.1013285,0.0403899,0.1013285,0.04038992,TRUE
+"Alsan, tabla 1","central","Todos los controles",-0.0745938,0.0351309,-0.07459375,0.03513092,TRUE
+"Alsan, tabla 1","ln_popd_murdock","Todos los controles",-0.744617,0.2288738,-0.744617,0.2288738,TRUE
+"Alsan, tabla 5","animals","Otros continentes",0.0362681,0.0300109,0.03626806,0.03001095,TRUE
+"Alsan, tabla 5","animals","Diferencia",-0.2135185,0.0389445,-0.2135185,0.0389445,TRUE
+"Alsan, tabla 5","animals","África",-0.1772504,0.0288223,-0.1772504,0.02882228,TRUE
+"Alsan, tabla 5","plow","Otros continentes",0.0690645,0.030489,0.06906454,0.03048896,TRUE
+"Alsan, tabla 5","plow","Diferencia",-0.0697777,0.0349354,-0.0697777,0.03493544,TRUE
+"Alsan, tabla 5","plow","África",-0.0007132,0.0187253,-0.000713166,0.01872526,TRUE
+"Alsan, tabla 5","intensive","Otros continentes",-0.0148965,0.0411991,-0.01489654,0.04119912,TRUE
+"Alsan, tabla 5","intensive","Diferencia",-0.074738,0.043316,-0.07473804,0.04331596,TRUE
+"Alsan, tabla 5","intensive","África",-0.0896346,0.022018,-0.08963458,0.02201801,TRUE
+"Alsan, tabla 5","female_ag","Otros continentes",-0.0389123,0.064508,-0.03891234,0.06450795,TRUE
+"Alsan, tabla 5","female_ag","Diferencia",0.2472728,0.0883167,0.2472728,0.08831671,TRUE
+"Alsan, tabla 5","female_ag","África",0.2083604,0.0633833,0.2083604,0.06338326,TRUE
+"Alsan, tabla 5","slavery_indigenous","Otros continentes",-0.0028408,0.0418312,-0.002840827,0.04183119,TRUE
+"Alsan, tabla 5","slavery_indigenous","Diferencia",0.1052581,0.0488319,0.1052581,0.04883188,TRUE
+"Alsan, tabla 5","slavery_indigenous","África",0.1024173,0.0199914,0.1024173,0.01999145,TRUE
+"Alsan, tabla 5","central","Otros continentes",0.0096018,0.0271348,0.009601815,0.02713477,TRUE
+"Alsan, tabla 5","central","Diferencia",-0.1156915,0.0505189,-0.1156915,0.05051892,TRUE
+"Alsan, tabla 5","central","África",-0.1060897,0.0487821,-0.1060897,0.0487821,TRUE
+"Nunn y Puga, tabla 1","Resto del mundo","Sin controles",-0.2028463,0.0926359,-0.2028463,0.09263586,TRUE
+"Nunn y Puga, tabla 1","Diferencia","Sin controles",0.3933425,0.1444245,0.3933425,0.1444245,TRUE
+"Nunn y Puga, tabla 1","Resto del mundo","Todos los controles",-0.2310554,0.0772368,-0.2310554,0.07723675,TRUE
+"Nunn y Puga, tabla 1","Diferencia","Todos los controles",0.320598,0.1266583,0.3205981,0.1266583,TRUE

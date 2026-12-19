@@ -1,0 +1,241 @@
+---
+title: "Geografía y desarrollo: la mosca tsé-tsé, las montañas y el chinchorro"
+subtitle: "Dos ejemplos de Galor (2022) vistos con datos y un caso de América Latina"
+author:
+  - Xavier Jiménez-Albán
+  - Lincoln Flor Rojas
+  - Susana Pilaguano Vega
+date: "Teorías del Desarrollo, FLACSO Ecuador. Diciembre de 2026"
+lang: es
+output:
+  pdf_document:
+    latex_engine: xelatex
+    number_sections: true
+    includes:
+      in_header: preambulo.tex
+bibliography: references.bib
+link-citations: true
+geometry: margin=2.5cm
+fontsize: 11pt
+abstract: |
+  El capítulo 10 de *El viaje de la humanidad* sostiene que la geografía influye en el desarrollo de
+  forma directa y también a través de las instituciones y la cultura. En este trabajo revisamos con
+  datos dos de sus ejemplos, la mosca tsé-tsé y las montañas, y añadimos uno de América Latina, el mal de
+  Chagas. Los datos respaldan bien lo que Galor cuenta de la mosca y el ganado, y solo en parte lo que
+  dice de las montañas en África. El caso del Chagas muestra que una desventaja geográfica se puede
+  reducir.
+---
+
+```{r setup, include=FALSE}
+knitr::opts_chunk$set(echo = FALSE, message = FALSE, warning = FALSE, fig.align = "center")
+library(knitr)
+library(kableExtra)
+r <- readRDS("../output/results.rds")
+n <- function(x, d = 1) gsub("-", "−", formatC(x, format = "f", digits = d, decimal.mark = ","))
+af <- function(y, e) r$africa[r$africa$outcome == y & r$africa$spec == e, ]
+pl <- function(y, g) r$placebo[r$placebo$outcome == y & r$placebo$region == g, ]
+te <- function(g, e, m = "Todos los países")
+  r$terreno[r$terreno$region == g & r$terreno$spec == e & r$terreno$sample == m, ]
+todo <- "Todos los controles"
+sin <- "Sin controles"
+ic <- function(x, k = 1, d = 1) paste0("IC del 95 %: ", n(x$ci_low * k, d), " a ", n(x$ci_high * k, d))
+pct <- function(b) (exp(b) - 1) * 100
+cu <- function(y, g) round(r$cuartos$pct[r$cuartos$outcome == y & r$cuartos$tsi_group == g])
+ch <- function(p, v) r$chagas[[v]][r$chagas$country_es == p]
+fig <- function(f) include_graphics(paste0("../output/figures/", f, ".pdf"))
+```
+
+# Introducción
+
+@galor2022 abre su capítulo sobre la geografía con un insecto. La mosca tsé-tsé transmite parásitos
+que enferman a las personas y matan al ganado, y por eso una franja de África se quedó casi sin
+animales de cría ni arado. Más adelante cuenta un caso que va en sentido contrario. El terreno
+accidentado suele dificultar el comercio, pero en África protegió a algunas poblaciones de la trata
+de esclavos. De ahí sale la idea que más nos interesa del capítulo: una misma característica
+geográfica puede perjudicar o ayudar según el lugar y la época.
+
+El libro es de divulgación y no muestra las estimaciones. Aquí volvemos a los dos estudios en que se
+apoyan esos ejemplos, el de @alsan2015 y el de @nunnpuga2012, para ver qué tan firmes son. Después
+llevamos la pregunta a América Latina con el mal de Chagas, que no aparece en el capítulo. Lo causa un
+parásito del mismo género que el de la enfermedad del sueño y lo transmite el chinchorro.
+
+# Datos
+
+**Mosca tsé-tsé.** Usamos los datos de réplica de @alsan2015. Contienen
+`r nrow(read.csv("../data/analysis/tsetse_africa.csv"))` pueblos africanos, con información etnográfica
+recopilada por Murdock sobre ganado, arado, agricultura y organización política. El índice de aptitud
+para la mosca se calcula con la temperatura y la humedad de cada territorio y está estandarizado, de
+modo que un punto equivale a una desviación estándar. Un segundo archivo reúne pueblos tropicales de
+África y de otros continentes.
+
+**Terreno accidentado.** Los datos de @nunnpuga2012 cubren `r te("África", sin)$n` países con
+información completa, 49 de ellos africanos. El índice de terreno mide las diferencias de altitud entre
+puntos vecinos, en cientos de metros. El ingreso es el PIB real por persona del año 2000.
+
+**Mal de Chagas.** Tomamos las estimaciones de la Organización Mundial de la Salud para 2010 [@oms2015].
+Calculamos los porcentajes con los recuentos de personas y la población, porque la columna de
+prevalencia publicada tiene erratas. Brasil, por ejemplo, figura con 0,03 % cuando sus propios
+recuentos dan `r n(ch("Brasil", "pct_infected"), 2)` %.
+
+# Método
+
+En los dos casos usamos una regresión lineal por mínimos cuadrados ordinarios, igual que los autores. Sirve
+para ver cuánto cambia una cosa cuando cambia otra.
+
+**La mosca tsé-tsé.** La ecuación es:
+
+$$ \text{Ganado} = a + b \cdot \text{Mosca} + \text{controles} + \text{error} $$
+
+Miramos si los pueblos con mejor clima para la mosca tenían menos ganado. El número que
+interesa es $b$. Si es negativo, a mejor clima para la mosca, menos ganado. *Ganado* vale 1 si el pueblo lo
+criaba y 0 si no, así que $b$ se lee como un cambio en el porcentaje de pueblos con ganado. Hacemos lo
+mismo con el arado, la agricultura intensiva y la centralización política.
+
+Los controles son otras características que también podrían influir: trópico, temperatura, humedad, malaria,
+costa, ríos, ubicación, altitud y calidad del suelo. Al incluirlos comparamos pueblos parecidos en todo lo
+demás.
+
+Después repetimos el cálculo en zonas tropicales de otros continentes, donde no existe la mosca tsé-tsé. Si
+el problema fuera el clima y no la mosca, allí también debería haber menos ganado.
+
+**Las montañas.** La ecuación es:
+
+$$ \text{Ingreso (log)} = a + b \cdot \text{Terreno} + c \cdot (\text{Terreno} \times \text{África})
+   + d \cdot \text{África} + \text{controles} + \text{error} $$
+
+Miramos si los países más accidentados tienen menos ingreso, y dejamos que la respuesta sea
+distinta en África. Fuera de África el efecto es $b$. En África es $b + c$. El ingreso va en logaritmos para
+poder leer el resultado en porcentaje. Los controles son los diamantes, la calidad del suelo, el clima
+tropical y la distancia a la costa.
+
+**El margen de error.** Cada resultado va con su intervalo de confianza del 95 % (IC). Si el intervalo
+incluye el cero, no podemos asegurar que haya un efecto. Lo calculamos como los autores: con los pueblos
+agrupados por provincia cultural o por familia lingüística, porque los vecinos se parecen entre sí, y con
+errores robustos en el caso de los países.
+
+**El mal de Chagas.** Solo comparamos porcentajes, sin ninguna regresión.
+
+# Resultados
+
+## La mosca tsé-tsé y el ganado
+
+La figura \ref{fig:cuartos} divide a los pueblos en cuatro grupos según el índice. En el grupo
+con el clima menos apto para la mosca, el `r cu("animals", 1)` % tenía ganado, y en el más apto, el
+`r cu("animals", 4)` %. Con el arado pasa algo parecido, del `r cu("plow", 1)` % al `r cu("plow", 4)` %.
+
+```{r cuartos, fig.cap="Pueblos africanos con ganado y con arado, según el clima para la mosca tsé-tsé", out.width="80%"}
+fig("fig1_tsetse_quartiles")
+```
+
+La relación con el ganado se mantiene con todos los controles. Una desviación estándar más en el índice
+se asocia con `r n(abs(af("animals", todo)$estimate) * 100)` puntos porcentuales menos de
+pueblos con ganado (`r ic(af("animals", todo), 100)`). En las zonas tropicales de otros
+continentes el coeficiente es de `r n(pl("animals", "Otros continentes")$estimate * 100)` puntos
+(`r ic(pl("animals", "Otros continentes"), 100)`), es decir, no se distingue de cero (figura \ref{fig:coef}).
+
+El resultado del arado es menos firme. Con todos los controles la diferencia es de
+`r n(abs(af("plow", todo)$estimate) * 100)` puntos, pero cuando la muestra se limita a los trópicos el
+coeficiente de África es de `r n(pl("plow", "África")$estimate * 100)` puntos
+(`r ic(pl("plow", "África"), 100)`). Casi todos los pueblos con arado estaban en el norte del continente,
+en Etiopía, en Eritrea y en el sur, así que los trópicos dicen poco sobre él.
+
+```{r coef, fig.cap="Cambio asociado con una desviación estándar más del índice de aptitud para la mosca. Los tres primeros modelos usan los pueblos africanos y el último, los pueblos tropicales de otros continentes", out.width="92%"}
+fig("fig2_tsetse_coefficients")
+```
+
+## El terreno accidentado
+
+Con todos los países juntos, el terreno no se relaciona con el ingreso (coeficiente de
+`r n(r$conjunto$estimate, 3)`). Al separar África, aparecen dos patrones distintos (figura
+\ref{fig:disp} y cuadro \ref{tab:terreno}). En el resto del mundo, un punto más de terreno accidentado se
+asocia con un ingreso `r n(abs(pct(te("Resto del mundo", todo)$estimate)), 0)` % menor con todos los
+controles. En África el resultado es de un `r n(pct(te("África", todo)$estimate), 0)` % más, pero el
+intervalo va de `r n(pct(te("África", todo)$ci_low), 0)` % a `r n(pct(te("África", todo)$ci_high), 0)` % e
+incluye el cero.
+
+```{r disp, fig.cap="Terreno accidentado e ingreso por persona. Las bandas son intervalos de confianza del 95 \\%", out.width="88%"}
+fig("fig3_ruggedness_scatter")
+```
+
+```{r terreno}
+t4 <- r$terreno
+t4$v <- paste0(n(t4$estimate, 3), ifelse(t4$p_value < .01, "***", ifelse(t4$p_value < .05, "**",
+               ifelse(t4$p_value < .1, "*", ""))), " (", n(t4$se, 3), ")")
+col <- split(t4, list(factor(t4$spec, c(sin, todo)),
+                      factor(t4$sample, c("Todos los países", "Sin Seychelles"))))
+fila <- function(g) unname(sapply(col, function(d) d$v[d$region == g]))
+tab <- rbind("Terreno, resto del mundo" = fila("Resto del mundo"), "Terreno, África" = fila("África"),
+             "Diferencia" = fila("Diferencia"), "Controles" = c("No", "Sí", "No", "Sí"),
+             "Países" = unname(sapply(col, function(d) d$n[1])))
+kable(tab, booktabs = TRUE, align = "c", col.names = paste0("(", 1:4, ")"), linesep = "",
+      caption = "Terreno accidentado y logaritmo del ingreso por persona") |>
+  add_header_above(c(" " = 1, "Todos los países" = 2, "Sin Seychelles" = 2)) |>
+  kable_styling(latex_options = "HOLD_position", font_size = 9) |>
+  footnote(general = "Errores estándar robustos entre paréntesis. * p < 0,1; ** p < 0,05; *** p < 0,01.",
+           general_title = "Nota: ", footnote_as_chunk = TRUE, threeparttable = TRUE)
+```
+
+La diferencia entre África y el resto sí es clara, y se mantiene al quitar Seychelles, una isla
+montañosa y de ingreso alto que pesa mucho en el resultado. Sin ella, en cambio, el coeficiente de
+África con controles queda cerca de cero. Nuestra lectura es que el terreno accidentado no perjudicó a
+África como a las demás regiones, lo que encaja con la explicación de la trata de esclavos. Galor habla
+de un efecto beneficioso duradero. Con estos datos, esa ventaja neta no se distingue de cero.
+
+@nunnpuga2012 ya hicieron pruebas parecidas en su tabla 2. Cuando quitan los diez países más pequeños o los
+que más pesan en el resultado, el efecto en África también queda cerca de cero. La diferencia con el resto del
+mundo se mantiene. Lo que señalamos, entonces, ya se podía ver en su artículo. Es la frase de Galor la que
+suena más segura que los datos.
+
+## El mal de Chagas en América Latina
+
+Este caso no está en el capítulo, pero sale de una idea suya. Galor explica que la mosca tsé-tsé y el
+mosquito de la malaria solo prosperan en ciertos climas y que sus enfermedades frenaron el desarrollo de
+esas regiones. Añade que los avances médicos han reducido el daño de otras epidemias. El mal de
+Chagas permite ver las dos cosas en América Latina: una enfermedad que depende de un insecto y que algunos
+países lograron controlar. Los datos no miden cuánto afectó al desarrollo de cada país.
+
+En 2010, el `r n(ch("Ecuador", "pct_at_risk"), 0)` % de la población de Ecuador vivía en riesgo de
+infectarse, la proporción más alta entre los `r nrow(r$chagas)` países que comparamos (figura
+\ref{fig:chagas}). En Chile y Uruguay el riesgo era cero. La transmisión por el vector principal se
+interrumpió en Uruguay en 1997 y en Chile en 1999 [@oms2015].
+
+```{r chagas, fig.cap="Población en riesgo de infección por \\textit{Trypanosoma cruzi}, 2010", out.width="80%"}
+fig("fig5_chagas_at_risk")
+```
+
+El riesgo depende también de la vivienda. En el sur de Ecuador, el insecto se esconde en las grietas de
+las paredes de adobe, en los techos y en los pisos de tierra [@nieto2015]. Aun así, el ingreso del país no
+basta para explicar las diferencias. Argentina tenía infectado al
+`r n(ch("Argentina", "pct_infected"), 1)` % de su población, solo por debajo de Bolivia, con el
+`r n(ch("Bolivia", "pct_infected"), 1)` %.
+
+# Discusión
+
+Galor resume en su libro lo que encontraron otros autores. Al repetir las regresiones de dos de esos
+estudios obtenemos los mismos números, pero no respaldan por igual todo lo que él cuenta. Lo de la mosca y
+el ganado queda bien respaldado. Lo de la mosca y el arado, solo en parte, porque depende de que se incluyan
+las zonas no tropicales de África. De las montañas se confirma que en África no perjudican como en otros
+lugares, pero no que den una ventaja clara. Hablamos de respaldo y no de prueba, porque una regresión
+muestra que dos cosas van juntas y no basta para demostrar que una cause la otra.
+
+Los tres casos apoyan la idea de que la geografía influye en el desarrollo, y ninguno permite decir que
+lo determina. La mosca tsé-tsé es el ejemplo más fuerte de un efecto directo. Las montañas muestran que
+el efecto cambia con la historia, en este caso con la trata de esclavos. Esto acerca a Galor a lo que
+plantean @acemoglu2008, para quienes las diferencias de ingreso se explican sobre todo por las
+instituciones. El mal de Chagas muestra que un país puede reducir una desventaja geográfica con
+políticas públicas.
+
+**Limitaciones.** Los controles descartan algunas explicaciones, pero no todas. El
+índice de la mosca mide si el clima era apto, no cuántas moscas había. La información etnográfica se
+recogió en épocas distintas y no siempre describe el mismo momento. En la base original,
+`r sum(!read.csv("../data/analysis/tsetse_africa.csv")$coord_ok)` pueblos tienen coordenadas que caen
+lejos del país que se les asigna. No los dibujamos en el mapa de la página interactiva, pero se mantienen
+en las estimaciones. Los datos por país esconden diferencias internas, y en Ecuador juntan la Sierra con
+la Costa. Las cifras de Chagas son estimaciones y tienen más de diez años.
+
+# Datos y programas {-}
+
+Los datos, los programas en R y la página interactiva acompañan a este informe. Comparamos
+`r nrow(r$verif)` resultados con los que publicaron los autores y los `r nrow(r$verif)` coinciden.
+
+# Referencias {-}

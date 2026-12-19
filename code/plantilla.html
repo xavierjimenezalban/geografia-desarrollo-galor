@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geografía y desarrollo: la mosca tsé-tsé, las montañas y el chinchorro</title>
+<style>
+:root{color-scheme:light;--bg:#f6f5f2;--card:#fff;--ink:#191919;--ink2:#5f5f5f;--grid:#e6e6e3;--axis:#b9b9b5;--resto:#257de0;--africa:#f47230;--fade:#cfcfcb;--mute:#b4b4b0;--t0:#ee9c6e;--t1:#dc6f35;--t2:#b04c18;--t3:#7c330c;--si:#008a17;--tierra:#efeeea;--btn:#191919;--btnink:#fff;--nav:#1d5fb0;--navs:#dfeafa;--navi:#174b8b}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--card:#191919;--ink:#efefef;--ink2:#a5a5a5;--grid:#2c2c2c;--axis:#555;--resto:#338ced;--africa:#e76624;--fade:#444;--mute:#666;--t0:#8a4520;--t1:#bf5f2c;--t2:#ec8d5a;--t3:#ffc9aa;--si:#0aac23;--tierra:#262626;--btn:#efefef;--btnink:#191919;--nav:#2a6cc0;--navs:#1a2c44;--navi:#b9d5f8}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:32px 16px 48px}
+h1{font-size:28px;line-height:1.2;margin:0 0 10px}
+h2{font-size:22px;line-height:1.3;margin:0 0 8px}
+p{margin:0 0 12px;max-width:68ch}
+section a{color:inherit}.lee+p{margin-top:16px}h3{font-size:17px;margin:22px 0 4px}.nota{font-size:15px;color:var(--ink2)}.lim li{margin-bottom:8px;max-width:68ch}.lim{padding-left:20px}.aut{font-weight:600;margin-bottom:12px;max-width:none}.aut span{font-weight:400;font-size:15px;color:var(--ink2)}
+section{background:var(--card);border-radius:12px;padding:22px 20px;margin-top:16px}
+.ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 8px}
+button{font:inherit;font-size:15px;min-height:40px;padding:6px 14px;border:1px solid var(--axis);background:transparent;color:var(--ink);border-radius:8px;cursor:pointer}
+button[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color:var(--btn)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--resto);outline-offset:2px}
+label{font-size:15px;color:var(--ink2);margin-left:auto;display:flex;gap:8px;align-items:center}
+input{font:inherit;font-size:16px;min-height:40px;padding:6px 10px;border:1px solid var(--axis);border-radius:8px;background:transparent;color:var(--ink);width:190px}
+.duo{display:grid;grid-template-columns:3fr 2fr;gap:24px;align-items:center}.leg{flex-wrap:wrap;min-height:24px;display:flex;gap:18px;font-size:14px;color:var(--ink2);margin:4px 0}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
+.plot{position:relative}
+svg{display:block;width:100%;overflow:visible}
+svg text{fill:var(--ink2);font-size:13px}
+svg text.l{fill:var(--ink);font-weight:600;paint-order:stroke;stroke:var(--card);stroke-width:4px;stroke-linejoin:round}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--axis);border-radius:8px;padding:8px 11px;font-size:14px;line-height:1.4;box-shadow:0 3px 12px #0003;opacity:0;width:max-content;max-width:240px}
+.tip b{display:block;font-size:15px}
+.lee{border-left:3px solid var(--axis);padding-left:14px;margin:14px 0 4px;min-height:5em}
+details{margin-top:14px;font-size:15px}
+summary{cursor:pointer;color:var(--ink2);padding:6px 0}
+.tw{max-height:340px;overflow:auto;border:1px solid var(--grid);border-radius:8px}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:right;padding:5px 10px;border-bottom:1px solid var(--grid)}
+th:first-child,td:first-child{text-align:left}
+th{position:sticky;top:0;background:var(--card)}
+.intro{font-size:15.5px;line-height:1.5;max-width:none}
+.temas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;scroll-margin-top:12px}
+.temas a{display:block;padding:16px 18px;border:2px solid var(--nav);border-radius:12px;background:var(--navs);color:var(--navi);text-decoration:none;font-size:15px;line-height:1.35}
+.temas a b{display:block;font-size:19px;margin-bottom:3px}
+.temas a:hover{box-shadow:0 2px 10px #0003}.temas a[aria-current]{background:var(--nav);color:#fff}
+a:focus-visible{outline:3px solid var(--resto);outline-offset:2px;border-radius:4px}
+[hidden]{display:none!important}
+.dice{background:var(--bg);border-radius:8px;padding:12px 16px;margin:12px 0 16px;max-width:none}.dice p:last-child{margin:0}
+.fin{font-size:15px;color:var(--ink2)}.fin h3{color:var(--ink)}
+.src h3{color:var(--ink);font-size:16px}.src a{overflow-wrap:anywhere}.src{font-size:14px;color:var(--ink2)}
+.src a{color:inherit}
+circle,line.fit{transition:opacity .35s}
+@media (prefers-reduced-motion:reduce){circle,line.fit{transition:none}}
+@media (max-width:600px){.duo,.temas{grid-template-columns:1fr}.temas a{padding:10px 14px}label{margin-left:0;width:100%}input{flex:1}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<main>
+<h1>Geografía y desarrollo: la mosca tsé-tsé, las montañas y el chinchorro</h1>
+<p class="aut">Xavier Jiménez-Albán, Lincoln Flor Rojas y Susana Pilaguano Vega<br><span>Teorías del Desarrollo, Maestría en Economía del Desarrollo, FLACSO Ecuador. Diciembre de 2026</span></p>
+<p class="intro">El capítulo 10 de <em>El viaje de la humanidad</em>, de Oded Galor, sostiene que la geografía influye en el desarrollo de forma directa, como cuando una enfermedad impide criar ganado, y también a través de las instituciones y la cultura. Una misma característica puede perjudicar en un lugar y ayudar en otro. Para verlo con datos escogimos tres temas. En la mosca tsé-tsé y en las montañas repetimos los cálculos de los estudios que él cita. El chinchorro lo añadimos nosotros, para llevar la pregunta a América Latina y a Ecuador.</p>
+
+<nav class="temas" aria-label="Temas">
+<a href="#tsetse"><b>La mosca tsé-tsé</b>¿Por qué faltó ganado en parte de África?</a>
+<a href="#montanas"><b>Las montañas</b>¿Siempre frenan el desarrollo?</a>
+<a href="#chagas"><b>El chinchorro</b>¿Se puede reducir una desventaja geográfica?</a>
+</nav>
+
+<section data-tema="tsetse">
+<h2>La mosca tsé-tsé y el ganado en África</h2>
+<div class="dice"><p>Según Galor, la mosca tsé-tsé vive solo con cierto calor y humedad, y transmite un parásito que enferma a las personas y mata al ganado. Por eso una franja de África se quedó casi sin animales de cría ni arado, con menos población y menos avance técnico.</p></div>
+<p>Para comprobarlo usamos los datos de Alsan (2015), el estudio que cita Galor. Reúnen 522 pueblos africanos de antes de la colonización e indican si criaban ganado, si usaban el arado y qué tan bueno era su clima para la mosca.</p>
+<p><strong>Los datos coinciden con Galor en el caso del ganado:</strong> donde el clima era mejor para la mosca, menos pueblos lo criaban. Con el arado el resultado es menos claro. En el mapa, cada punto es un pueblo. Usa los botones para ver dónde podía vivir la mosca, quién tenía ganado y quién usaba el arado.</p>
+<div class="ctrl" id="tse">
+<button data-v="mosca" aria-pressed="true">Dónde podía vivir la mosca</button>
+<button data-v="gan" aria-pressed="false">Quién tenía ganado</button>
+<button data-v="ara" aria-pressed="false">Quién usaba arado</button>
+</div>
+<div class="leg" id="leg3"></div>
+<div class="duo">
+<div class="plot" id="p3"><svg role="img" aria-label="Mapa de África con 510 pueblos"></svg><div class="tip"></div></div>
+<div class="plot" id="p4"><svg role="img" aria-label="Porcentaje de pueblos según el clima para la mosca"></svg></div>
+</div>
+<p class="lee" id="lee3" aria-live="polite"></p>
+<p id="lee5"></p>
+<details><summary>Ver los datos en una tabla</summary><div class="tw"><table id="t3"></table></div></details>
+<div class="fin">
+<h3>Límites</h3>
+<ul class="lim">
+<li>El índice mide si el clima era apto para la mosca, no cuántas moscas había. Los datos de los pueblos vienen de etnografías de los siglos XIX y XX, recogidas por Murdock.</li>
+<li>El arado casi no existía en los trópicos. Cuando se comparan solo zonas tropicales, la relación con la mosca desaparece en África, así que ese resultado es menos firme que el del ganado.</li>
+<li>Los controles descartan algunas explicaciones, pero no todas.</li>
+</ul>
+<h3>Datos</h3>
+<p>Alsan, M. (2015), «The Effect of the TseTse Fly on African Development», <em>American Economic Review</em>, 105(1). Datos en la <a href="https://www.aeaweb.org/articles?id=10.1257/aer.20130604">página del artículo</a>. Son 522 pueblos. Los cuatro grupos salen de ordenar el índice de Alsan, que calcula con la temperatura y la humedad qué tan bien podía vivir la mosca, y dividirlo en partes iguales. No es un conteo de moscas. En el mapa faltan 12 pueblos porque su ubicación en la base original cae lejos de su país, pero sí entran en los porcentajes. Los porcentajes usan los pueblos con dato y no descuentan otros factores. Mapa base de Natural Earth.</p>
+</div>
+</section>
+
+<section data-tema="montanas" hidden>
+<h2>¿Las montañas frenan el desarrollo?</h2>
+<div class="dice"><p>Según Galor, el terreno accidentado suele perjudicar al desarrollo, porque dificulta el comercio. Pero en África protegió a algunas poblaciones de los cazadores de esclavos, y por eso allí tuvo un efecto beneficioso duradero.</p></div>
+<p>Para comprobarlo usamos los datos de Nunn y Puga (2012), el estudio que cita Galor. Indican qué tan accidentado es el terreno de 170 países y cuál era su ingreso por persona en el año 2000.</p>
+<p><strong>Los datos coinciden con Galor solo en parte:</strong> fuera de África, los países más accidentados suelen ser más pobres, y en África eso no pasa. Que las montañas den allí una ventaja queda menos claro. En el gráfico, cada punto es un país. Hacia la derecha el terreno es más accidentado y hacia arriba hay más ingreso. Usa los botones para cambiar el grupo de países y mira cómo se mueve la línea.</p>
+<div class="ctrl" id="modos">
+<button data-m="todos" aria-pressed="true">Todo el mundo</button>
+<button data-m="resto" aria-pressed="false">Sin África</button>
+<button data-m="africa" aria-pressed="false">Solo África</button>
+<label>Buscar país <input id="busca" list="paises" value="Ecuador" autocomplete="off"></label>
+<datalist id="paises"></datalist>
+</div>
+<div class="leg"><span><i style="background:var(--africa)"></i>África</span><span><i style="background:var(--resto)"></i>Resto del mundo</span></div>
+<div class="plot" id="p1"><svg role="img" aria-label="Diagrama de dispersión: terreno accidentado e ingreso por persona en 170 países"></svg><div class="tip"></div></div>
+<p class="lee" id="lee1" aria-live="polite"></p>
+<p id="lee6"></p>
+<details><summary>Ver los datos en una tabla</summary><div class="tw"><table id="t1"></table></div></details>
+<div class="fin">
+<h3>Límites</h3>
+<ul class="lim">
+<li>En África, el resultado depende mucho de Seychelles. Sin ese país, y con los controles, el efecto queda cerca de cero.</li>
+<li>Los datos de países son promedios y esconden diferencias internas. En Ecuador, por ejemplo, la Sierra y la Costa cuentan como un solo punto.</li>
+<li>Los controles descartan algunas explicaciones, pero no todas.</li>
+</ul>
+<h3>Datos</h3>
+<p>Nunn, N. y Puga, D. (2012), «Ruggedness: The Blessing of Bad Geography in Africa», <em>Review of Economics and Statistics</em>, 94(1). Datos en <a href="https://diegopuga.org/data/rugged/">diegopuga.org/data/rugged</a>. El ingreso es el PIB real por persona del año 2000 (Banco Mundial), en escala logarítmica. El terreno se mide con un índice de 0 (llano) a más de 6 (muy accidentado). Son 170 países con los dos datos. La línea es una regresión simple, sin otras variables.</p>
+</div>
+</section>
+
+<section data-tema="chagas" hidden>
+<h2>¿Y en América Latina? El chinchorro y el mal de Chagas</h2>
+<div class="dice"><p>Según Galor, la mosca tsé-tsé y el mosquito de la malaria solo viven en ciertos climas, y las enfermedades que transmiten frenaron el desarrollo de esas regiones. Los avances médicos, en cambio, han reducido el daño de otras epidemias. El mal de Chagas no está en el capítulo, pero permite ver esas dos ideas más cerca de nosotros.</p></div>
+<p>El mal de Chagas es pariente de la enfermedad del sueño, porque los dos parásitos son del mismo género. Aquí no lo transmite una mosca sino el chinchorro. A diferencia de la tsé-tsé, no impidió criar ganado, pero se mete en las casas: se esconde en las grietas de las paredes de adobe, en los techos y en los pisos de tierra.</p>
+<p>Usamos las estimaciones de la Organización Mundial de la Salud para 2010 en 18 países. <strong>Los datos van en la línea de Galor:</strong> la enfermedad sigue presente en buena parte de la región, pero algunos países lograron reducirla mucho. Usa los botones para comparar qué parte de la población vivía en riesgo de infectarse y qué parte ya estaba infectada.</p>
+<div class="ctrl" id="chag">
+<button data-k="risk" aria-pressed="true">Población en riesgo</button>
+<button data-k="inf" aria-pressed="false">Población infectada</button>
+</div>
+<div class="plot" id="p2"><svg role="img" aria-label="Barras: mal de Chagas por país en 2010"></svg><div class="tip"></div></div>
+<p class="lee" id="lee2" aria-live="polite"></p>
+<p><strong>Qué aporta al capítulo.</strong> La geografía influye en dónde vive el insecto, pero la cantidad de gente en riesgo depende también de las casas y de las campañas de control. Una desventaja geográfica se puede reducir. Lo que no muestran estos datos es cuánto frenó el Chagas el desarrollo de cada país.</p>
+<details><summary>Ver los datos en una tabla</summary><div class="tw"><table id="t2"></table></div></details>
+<div class="fin">
+<h3>Límites</h3>
+<ul class="lim">
+<li>Son estimaciones para 2010 y solo describen. No usamos con ellas ningún modelo.</li>
+<li>Los datos de países son promedios y esconden diferencias internas. El riesgo no es igual en todas las provincias de Ecuador.</li>
+</ul>
+<h3>Datos</h3>
+<p>Organización Mundial de la Salud (2015), «Chagas disease in Latin America: an epidemiological update based on 2010 estimates», <em>Weekly Epidemiological Record</em>, 90(6). Los porcentajes se calcularon con las personas infectadas o en riesgo y la población de la misma tabla. No se incluyen las Guayanas y Surinam, que la OMS da juntas.</p>
+<p>Sobre las viviendas: Nieto-Sanchez, C., Baus, E. G., Guerrero, D. y Grijalva, M. J. (2015), «Positive deviance study to inform a Chagas disease control program in southern Ecuador», <em>Memórias do Instituto Oswaldo Cruz</em>, 110(3), 299-309. <a href="https://doi.org/10.1590/0074-02760140472">doi.org/10.1590/0074-02760140472</a></p>
+</div>
+</section>
+
+<section class="src">
+<h2>Datos y repositorio</h2>
+<p>Volvimos a estimar los modelos de Alsan (2015) y de Nunn y Puga (2012) con los datos que ellos publicaron. Los /*NVERIF*/ coeficientes que comparamos salen iguales a los de sus archivos. El método completo está en el <a href="informe.pdf">informe en PDF</a>.</p>
+<h3>De dónde salen los datos</h3>
+<ul class="lim">
+<li><strong>Mosca tsé-tsé:</strong> archivos de réplica de Alsan (2015), en la <a href="https://www.aeaweb.org/articles?id=10.1257/aer.20130604">American Economic Review</a>.</li>
+<li><strong>Terreno e ingreso:</strong> datos de Nunn y Puga (2012), en <a href="https://diegopuga.org/data/rugged/">diegopuga.org</a>.</li>
+<li><strong>Chagas:</strong> estimaciones de la OMS para 2010, publicadas en 2015 en el <a href="https://web.archive.org/web/2015/http://www.who.int/wer/2015/wer9006.pdf">Weekly Epidemiological Record</a>.</li>
+<li><strong>Mapa:</strong> <a href="https://www.naturalearthdata.com/">Natural Earth</a>.</li>
+</ul>
+<h3>Repositorio</h3>
+<p>El código en R, los datos, las tablas y el informe están en <a href="https://github.com/xavierjimenezalban/geografia-desarrollo-galor">github.com/xavierjimenezalban/geografia-desarrollo-galor</a>.</p>
+<h3>Libro</h3>
+<p>Galor, O. (2022), <em>El viaje de la humanidad</em>, Ediciones Destino, cap. 10, «La sombra de la geografía».</p>
+</section>
+</main>
+<script>
+const D=/*RUG*/.map(a=>({n:a[0],x:a[1],g:a[2],a:a[3],s:a[4]}));
+const C=/*CHA*/;
+const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
+const el=(t,o={},p)=>{const e=document.createElementNS(NS,t);for(const k in o)e.setAttribute(k,o[k]);if(p)p.append(e);return e};
+const txt=(p,x,y,s,o={})=>{const e=el('text',{x,y,...o},p);e.textContent=s;return e};
+const num=(v,d=0)=>{const s=v.toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+$)/g,'\u00a0');return s.join(',')};
+const lento=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const grupo={todos:()=>true,resto:d=>!d.a,africa:d=>d.a};
+function recta(S){const n=S.length,y=S.map(d=>Math.log(d.g)),mx=S.reduce((s,d)=>s+d.x,0)/n,my=y.reduce((s,v)=>s+v,0)/n;
+ let a=0,b=0;S.forEach((d,i)=>{a+=(d.x-mx)*(y[i]-my);b+=(d.x-mx)**2});const p=a/b;return{n,p,c:my-p*mx,x0:Math.min(...S.map(d=>d.x)),x1:Math.max(...S.map(d=>d.x))}}
+const R={};for(const k in grupo)R[k]=recta(D.filter(grupo[k]));
+const frase={
+ todos:`Con los ${R.todos.n} países juntos la línea sale plana. Parece que las montañas no tienen nada que ver con el ingreso. Pero si separas África del resto, sale otra cosa.`,
+ resto:`Fuera de África, los países más accidentados suelen ser más pobres. Por cada punto más en el índice, el ingreso es alrededor de ${Math.round((1-Math.exp(R.resto.p))*100)} % menor. Tiene sentido: cuesta más cultivar, construir y comerciar. Suiza y Austria son excepciones conocidas.`,
+ africa:`En África pasa lo contrario, la línea sube. Según Nunn y Puga, las montañas sirvieron de refugio frente a los cazadores de esclavos, y esa ventaja todavía se nota. Este gráfico por sí solo no lo prueba: son ${R.africa.n} países muy dispersos y Seychelles, una isla rica, empuja la línea hacia arriba.`};
+const marcas={todos:['Suiza','Lesoto','Estados Unidos'],resto:['Suiza','Austria','Estados Unidos','Nepal'],africa:['Lesoto','Ruanda','Angola','Seychelles']};
+let modo='todos',sel='Ecuador',lin={...R.todos},G={},raf;
+function nota(d){const r=[];r.push([d.n]);r.push(['Ingreso por persona: $'+num(d.g)]);r.push(['Terreno accidentado: '+num(d.x,2)]);
+ if(d.a)r.push([d.s?'Personas esclavizadas que salieron: '+num(d.s):'Sin registro de salida de personas esclavizadas']);return r.map(a=>a[0])}
+function tip(box,lines,x,y){const t=box.querySelector('.tip');t.textContent='';lines.forEach((s,i)=>{const e=document.createElement(i?'div':'b');e.textContent=s;t.append(e)});
+ t.style.opacity=1;const w=t.offsetWidth,h=t.offsetHeight,W=box.clientWidth;t.style.left=Math.max(0,Math.min(W-w,x+14+w>W?x-w-14:x+14))+'px';t.style.top=Math.max(0,y-h-10)+'px'}
+const callar=b=>b.querySelector('.tip').style.opacity=0;
+function dibuja1(){
+ const s=$('#p1 svg'),W=$('#p1').clientWidth,H=Math.min(460,Math.max(340,W*.6)),m={l:58,r:14,t:26,b:44};s.textContent='';s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.height=H+'px';
+ const X=v=>m.l+v/6.5*(W-m.l-m.r),y0=Math.log(400),y1=Math.log(60000),Y=v=>H-m.b-(v-y0)/(y1-y0)*(H-m.t-m.b);G={X,Y,W,H};
+ for(const g of[500,1000,2000,5000,10000,20000,50000]){const y=Y(Math.log(g));el('line',{x1:m.l,x2:W-m.r,y1:y,y2:y,stroke:'var(--grid)'},s);txt(s,m.l-8,y+4,'$'+num(g),{'text-anchor':'end'})}
+ for(let i=0;i<=6;i++)txt(s,X(i),H-m.b+20,i,{'text-anchor':'middle'});
+ el('line',{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:'var(--axis)'},s);
+ txt(s,m.l,13,'Ingreso por persona, año 2000');txt(s,W-m.r,H-4,'Terreno más accidentado →',{'text-anchor':'end'});
+ const ok=grupo[modo];
+ [...D].sort((a,b)=>(ok(a)?1:0)-(ok(b)?1:0)).forEach(d=>el('circle',{cx:X(d.x),cy:Y(Math.log(d.g)),r:ok(d)?4.8:3,fill:ok(d)?(d.a?'var(--africa)':'var(--resto)'):'var(--fade)',stroke:'var(--card)','stroke-width':1.2,opacity:ok(d)?.9:.45},s));
+ G.l=el('line',{class:'fit',stroke:'var(--ink)','stroke-width':2.5,'stroke-linecap':'round'},s);pon();
+ const puestos=[];const rot=(n,f)=>{const d=D.find(d=>d.n===n);if(!d||(!f&&!ok(d)))return;const x=X(d.x),y=Y(Math.log(d.g));
+  if(f)el('circle',{cx:x,cy:y,r:8,fill:'none',stroke:'var(--ink)','stroke-width':2},s);
+  const w=n.length*7.6,der=x+12+w>W-m.r;let yy=y+4;if(puestos.some(p=>Math.abs(p[1]-yy)<15&&Math.abs(p[0]-x)<w+20)){if(!f)return;yy+=16}puestos.push([x,yy]);
+  txt(s,der?x-12:x+12,yy,n,{class:'l','text-anchor':der?'end':'start'})};
+ const ds=D.find(d=>d.n===sel);if(ds&&ok(ds))rot(sel,1);marcas[modo].forEach(n=>n!==sel&&rot(n,0));
+ $('#lee1').textContent=frase[modo];
+}
+function pon(){const{X,Y,l}=G;l.setAttribute('x1',X(lin.x0));l.setAttribute('x2',X(lin.x1));l.setAttribute('y1',Y(lin.c+lin.p*lin.x0));l.setAttribute('y2',Y(lin.c+lin.p*lin.x1))}
+function cambia(m){modo=m;document.querySelectorAll('#modos button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
+ const a={...lin},b=R[m],t0=performance.now();cancelAnimationFrame(raf);callar($('#p1'));dibuja1();
+ if(lento){lin={...b};return pon()}
+ const f=t=>{const u=Math.max(0,Math.min(1,(t-t0)/700)),e=1-(1-u)**3;for(const k of['p','c','x0','x1'])lin[k]=a[k]+(b[k]-a[k])*e;pon();if(u<1)raf=requestAnimationFrame(f)};raf=requestAnimationFrame(f)}
+document.querySelectorAll('#modos button').forEach(b=>b.onclick=()=>cambia(b.dataset.m));
+const llano=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+$('#busca').oninput=e=>{const v=llano(e.target.value),d=D.find(d=>llano(d.n)===v);if(!v){sel='';callar($('#p1'));return dibuja1()}
+ if(!d)return;sel=d.n;if(!grupo[modo](d))cambia('todos');else dibuja1();tip($('#p1'),nota(d),G.X(d.x),G.Y(Math.log(d.g)))};
+$('#busca').onfocus=e=>e.target.select();
+function cerca(e){const r=$('#p1').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let m=32,q;
+ for(const d of D)if(grupo[modo](d)){const k=Math.hypot(G.X(d.x)-x,G.Y(Math.log(d.g))-y);if(k<m){m=k;q=d}}
+ q?tip($('#p1'),nota(q),G.X(q.x),G.Y(Math.log(q.g))):callar($('#p1'))}
+$('#p1').onpointermove=cerca;$('#p1').onpointerdown=cerca;$('#p1').onpointerleave=()=>callar($('#p1'));
+let clave='risk';
+const frase2={
+ risk:'Ecuador tenía en 2010 la mayor proporción de población en riesgo, el 29 %. Uruguay y Chile aparecen en cero. Su clima es el mismo de antes, pero con campañas de fumigación y mejores viviendas cortaron la transmisión por el chinchorro, Uruguay en 1997 y Chile en 1999. El insecto depende del clima, pero la enfermedad se puede controlar.',
+ inf:'Bolivia y Argentina tenían los porcentajes más altos de personas infectadas. Chile todavía tiene casos, aunque el riesgo ya sea cero, porque la infección dura muchos años y quedan los enfermos de antes. Argentina es uno de los países de mayor ingreso de la región y aun así está arriba, así que la riqueza del país no basta para explicarlo.'};
+function dibuja2(){
+ const s=$('#p2 svg'),W=$('#p2').clientWidth,fh=25,S=[...C].sort((a,b)=>b[clave]-a[clave]||a.n.localeCompare(b.n,'es')),H=S.length*fh+26,l=92,M=S[0][clave],A=v=>v/M*(W-l-62);
+ s.textContent='';s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.height=H+'px';
+ txt(s,0,12,clave==='risk'?'% de la población en riesgo de infectarse, 2010':'% de la población infectada, 2010');
+ S.forEach((d,i)=>{const y=24+i*fh,ec=d.iso==='ECU',w=A(d[clave]);
+  txt(s,l-8,y+14,d.n,{'text-anchor':'end',...(ec?{class:'l'}:{})});
+  if(w>0)el('path',{d:`M${l},${y+2}h${Math.max(0,w-4)}q4,0 4,4v8q0,4 -4,4h${-Math.max(0,w-4)}z`,fill:ec?'var(--resto)':'var(--mute)'},s);
+  txt(s,l+w+7,y+14,num(d[clave],clave==='risk'?1:2)+' %',ec?{class:'l'}:{});
+  const z=el('rect',{x:0,y,width:W,height:fh,fill:'transparent'},s);
+  z.onpointermove=z.onpointerdown=()=>tip($('#p2'),[d.n,'En riesgo: '+num(d.risk,1)+' %','Infectados: '+num(d.inf,2)+' %'],l+w,y+8);z.onpointerleave=()=>callar($('#p2'))});
+ $('#lee2').textContent=frase2[clave]}
+document.querySelectorAll('#chag button').forEach(b=>b.onclick=()=>{clave=b.dataset.k;document.querySelectorAll('#chag button').forEach(c=>c.setAttribute('aria-pressed',c===b));callar($('#p2'));dibuja2()});
+function tabla(t,cab,fil){const h=t.createTHead().insertRow();cab.forEach(c=>{const e=document.createElement('th');e.textContent=c;h.append(e)});const b=t.createTBody();fil.forEach(f=>{const r=b.insertRow();f.forEach(c=>r.insertCell().textContent=c)})}
+tabla($('#t1'),['País','Terreno','Ingreso ($)','Región'],D.map(d=>[d.n,num(d.x,2),num(d.g),d.a?'África':'Resto']));
+tabla($('#t2'),['País','En riesgo (%)','Infectados (%)'],C.map(d=>[d.n,num(d.risk,1),num(d.inf,2)]).sort((a,b)=>a[0].localeCompare(b[0],'es')));
+
+const A=/*AFR*/,T=/*MAPA*/,RES=/*RES*/;
+let vis='mosca';const niv=['Poco apto','Algo apto','Apto','Muy apto'],paisN=new Intl.DisplayNames(['es'],{type:'region'});
+const pct=(c,q)=>{const s=A.filter(a=>a[2]===q&&a[c]>=0);return{n:s.length,p:100*s.filter(a=>a[c]===1).length/s.length}};
+const frase3={
+ mosca:'Los puntos más oscuros están donde el clima era mejor para la mosca, sobre todo en África central y en la costa occidental. Ahora mira quién tenía ganado.',
+ gan:`Donde el clima era poco apto para la mosca, el ${Math.round(pct(3,0).p)} % de los pueblos criaba animales grandes. Donde era muy apto, solo el ${Math.round(pct(3,3).p)} %. Alsan miró también zonas tropicales de otros continentes, con clima parecido pero sin esta mosca, y ahí no encontró la misma relación. Por eso cree que el problema era la mosca y no el clima.`,
+ ara:'El arado necesita animales que lo jalen. La mayoría de los pueblos que lo usaban estaba donde el clima era poco apto para la mosca, y en las zonas más aptas no lo usaba ninguno. Muchos se concentran en el norte y en Etiopía, así que la mosca quizás no sea la única razón.'};
+function leyenda(v){const g=$('#leg3');g.textContent='';const L=v==='mosca'?niv.map((n,i)=>[n,`var(--t${i})`]):[['Sí','var(--si)'],['No','var(--mute)']];
+ const h=document.createElement('span');h.textContent=v==='mosca'?'Clima para la mosca:':v==='gan'?'¿Tenía ganado?':'¿Usaba arado?';g.append(h);
+ L.forEach(([n,c])=>{const s=document.createElement('span'),i=document.createElement('i');i.style.background=c;s.append(i,n);g.append(s)})}
+let M={};
+function dibuja3(){
+ const s=$('#p3 svg'),W=$('#p3').clientWidth,k=W/72,H=74*k;s.textContent='';s.setAttribute('viewBox',`0 0 ${W} ${H}`);s.style.height=H+'px';
+ const X=v=>(v+19)*k,Y=v=>(38.5-v)*k;M={X,Y};
+ el('path',{d:T.map(p=>'M'+p.map(c=>X(c[0]).toFixed(1)+' '+Y(c[1]).toFixed(1)).join('L')+'Z').join(''),fill:'var(--tierra)',stroke:'var(--card)','stroke-width':1},s);
+ const c=vis==='gan'?3:4,R0=Math.max(2.3,k*.42),D3=A.filter(a=>a[0]!==null),O=vis==='mosca'?D3:D3.filter(a=>a[c]>=0).sort((a,b)=>a[c]-b[c]);
+ O.forEach(a=>el('circle',{cx:X(a[0]),cy:Y(a[1]),r:R0,fill:vis==='mosca'?`var(--t${a[2]})`:a[c]?'var(--si)':'var(--mute)',stroke:'var(--card)','stroke-width':.6},s));
+ const b=$('#p4 svg'),w=$('#p4').clientWidth,cc=vis==='ara'?4:3,fh=46;b.textContent='';b.setAttribute('viewBox',`0 0 ${w} ${fh*4+40}`);b.style.height=fh*4+40+'px';
+ txt(b,0,13,cc===3?'% de pueblos con ganado':'% de pueblos con arado',{class:'l'});txt(b,0,30,'según el clima para la mosca');
+ niv.forEach((n,i)=>{const y=40+i*fh,v=pct(cc,i).p,L=v/100*(w-52);txt(b,0,y+14,n);el('rect',{x:0,y:y+20,width:w-52,height:14,rx:3,fill:'var(--tierra)'},b);
+  if(L>0)el('rect',{x:0,y:y+20,width:Math.max(2,L),height:14,rx:3,fill:`var(--t${i})`},b);txt(b,w-46,y+32,Math.round(v)+' %',{class:'l'})});
+ leyenda(vis);$('#lee3').textContent=frase3[vis]}
+const v1=RES.tse.find(f=>f.outcome==='animals'&&f.fila==='Todos los controles');
+$('#lee5').textContent=`El resultado del ganado se mantiene al comparar pueblos parecidos en temperatura, malaria, ríos, altitud y suelo. Con un clima más apto para la mosca (una desviación estándar más del índice), el porcentaje de pueblos con ganado baja unos ${num(Math.abs(v1.estimate))} puntos. Los cálculos están en el informe en PDF, al final de la página.`;
+const v2=RES.ter.find(f=>f.region==='Resto del mundo'&&f.fila==='Todos los controles');
+$('#lee6').textContent=`Al comparar países parecidos en diamantes, suelo, clima y distancia al mar, fuera de África el ingreso es un ${num(Math.abs(v2.estimate))} % menor por cada punto más de terreno accidentado. En África esa desventaja no aparece, pero tampoco una ventaja que se distinga de cero. Los cálculos están en el informe en PDF, al final de la página.`;
+const sn=v=>v<0?'sin dato':v?'sí':'no';
+$('#p3').onpointermove=$('#p3').onpointerdown=e=>{const r=$('#p3').getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let m=18,q;
+ for(const a of A)if(a[0]!==null){const d=Math.hypot(M.X(a[0])-x,M.Y(a[1])-y);if(d<m){m=d;q=a}}
+ q?tip($('#p3'),['Pueblo en '+paisN.of(q[5]),'Clima para la mosca: '+niv[q[2]].toLowerCase(),'Ganado: '+sn(q[3]),'Arado: '+sn(q[4])],M.X(q[0]),M.Y(q[1])):callar($('#p3'))};
+$('#p3').onpointerleave=()=>callar($('#p3'));
+document.querySelectorAll('#tse button').forEach(b=>b.onclick=()=>{vis=b.dataset.v;document.querySelectorAll('#tse button').forEach(c=>c.setAttribute('aria-pressed',c===b));callar($('#p3'));dibuja3()});
+tabla($('#t3'),['Clima para la mosca','Pueblos','Con ganado (%)','Con arado (%)'],niv.map((n,i)=>[n,A.filter(a=>a[2]===i).length,num(pct(3,i).p),num(pct(4,i).p)]));
+D.forEach(d=>{const o=document.createElement('option');o.value=d.n;$('#paises').append(o)});
+const pinta={tsetse:dibuja3,chagas:dibuja2,montanas:dibuja1};
+const ops={mosca:'tsetse',gan:'tsetse',ara:'tsetse',todos:'montanas',resto:'montanas',africa:'montanas'};
+let tema;
+function abre(){const h=location.hash.slice(1),t=pinta[h]?h:ops[h]||'tsetse';
+ if(grupo[h]){modo=h;lin={...R[h]};document.querySelectorAll('#modos button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===h))}
+ if(ops[h]==='tsetse'){vis=h;document.querySelectorAll('#tse button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===h))}
+ document.querySelectorAll('[data-tema]').forEach(s=>s.hidden=s.dataset.tema!==t);
+ document.querySelectorAll('.temas a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ tema=t;pinta[t]()}
+addEventListener('hashchange',abre);abre();
+let an=innerWidth;addEventListener('resize',()=>{if(innerWidth!==an){an=innerWidth;['#p1','#p2','#p3'].forEach(p=>callar($(p)));pinta[tema]()}});
+</script>
+</body>
+</html>

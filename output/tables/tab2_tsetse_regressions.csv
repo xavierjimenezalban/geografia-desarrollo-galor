@@ -1,0 +1,22 @@
+"outcome","label","spec","estimate","se","ci_low","ci_high","p_value","n","clusters"
+"animals","Ganado","Sin controles",-0.2215829,0.03109282,-0.2842876,-0.1588782,8.444068e-09,484,44
+"animals","Ganado","Clima",-0.2160093,0.04363116,-0.3039999,-0.1280187,1.189043e-05,484,44
+"animals","Ganado","Todos los controles",-0.2309747,0.04223354,-0.3161468,-0.1458027,2.152232e-06,484,44
+"plow","Arado","Sin controles",-0.09603727,0.02692534,-0.1503374,-0.04173715,0.0009020533,484,44
+"plow","Arado","Clima",-0.05220996,0.02085753,-0.09427318,-0.01014674,0.0161865,484,44
+"plow","Arado","Todos los controles",-0.0572125,0.0225531,-0.1026952,-0.01172984,0.01489813,484,44
+"intensive","Agricultura intensiva","Sin controles",-0.2057561,0.02389305,-0.2539411,-0.1575712,6.568553e-11,485,44
+"intensive","Agricultura intensiva","Clima",-0.09178488,0.02769832,-0.1476439,-0.0359259,0.001874486,485,44
+"intensive","Agricultura intensiva","Todos los controles",-0.09047834,0.02753015,-0.1459982,-0.03495851,0.00202491,485,44
+"central","Centralización política","Sin controles",-0.1164704,0.02465233,-0.1661866,-0.06675423,2.481892e-05,467,44
+"central","Centralización política","Clima",-0.05838365,0.03470859,-0.1283802,0.0116129,0.09979708,467,44
+"central","Centralización política","Todos los controles",-0.07459375,0.03513092,-0.145442,-0.003745499,0.03952261,467,44
+"female_ag","Mujeres en la agricultura","Sin controles",0.1255156,0.03949604,0.04580935,0.2052218,0.002782265,315,43
+"female_ag","Mujeres en la agricultura","Clima",0.2543645,0.05281906,0.1477714,0.3609577,1.931849e-05,315,43
+"female_ag","Mujeres en la agricultura","Todos los controles",0.2057074,0.06036784,0.08388015,0.3275346,0.001456289,315,43
+"slavery_indigenous","Esclavitud indígena","Sin controles",0.1037114,0.02948908,0.04424101,0.1631818,0.001043832,446,44
+"slavery_indigenous","Esclavitud indígena","Clima",0.09534334,0.03981193,0.01505495,0.1756317,0.02105602,446,44
+"slavery_indigenous","Esclavitud indígena","Todos los controles",0.1013285,0.04038992,0.01987447,0.1827826,0.01596563,446,44
+"ln_popd_murdock","Densidad de población (log)","Sin controles",0.07762881,0.1363402,-0.1975168,0.3527744,0.5721339,398,43
+"ln_popd_murdock","Densidad de población (log)","Clima",-0.8803215,0.2716524,-1.428538,-0.3321048,0.002336422,398,43
+"ln_popd_murdock","Densidad de población (log)","Todos los controles",-0.744617,0.2288738,-1.206503,-0.2827309,0.002254273,398,43

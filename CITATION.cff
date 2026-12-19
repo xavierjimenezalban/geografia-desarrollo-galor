@@ -1,0 +1,57 @@
+cff-version: 1.2.0
+message: Si usa este trabajo, cítelo con estos datos.
+title: >-
+  Geografía y desarrollo: la mosca tsé-tsé, las montañas y el chinchorro
+abstract: >-
+  Réplica de los estudios de Alsan (2015) sobre la mosca tsé-tsé y de Nunn y Puga
+  (2012) sobre el terreno accidentado, citados por Galor (2022), y descripción del
+  mal de Chagas en América Latina con datos de la OMS. Incluye datos, código en R,
+  informe y página interactiva.
+type: software
+authors:
+  - family-names: Jiménez-Albán
+    given-names: Xavier
+    affiliation: FLACSO Ecuador
+  - family-names: Flor Rojas
+    given-names: Lincoln
+    affiliation: FLACSO Ecuador
+  - family-names: Pilaguano Vega
+    given-names: Susana
+    affiliation: FLACSO Ecuador
+keywords:
+  - geografía y desarrollo
+  - mosca tsé-tsé
+  - terreno accidentado
+  - mal de Chagas
+  - réplica
+  - Ecuador
+license: MIT
+version: 1.0.0
+date-released: '2026-12-19'
+references:
+  - type: article
+    title: The Effect of the TseTse Fly on African Development
+    authors:
+      - family-names: Alsan
+        given-names: Marcella
+    journal: American Economic Review
+    year: 2015
+    volume: 105
+    issue: 1
+    start: 382
+    end: 410
+    doi: 10.1257/aer.20130604
+  - type: article
+    title: 'Ruggedness: The Blessing of Bad Geography in Africa'
+    authors:
+      - family-names: Nunn
+        given-names: Nathan
+      - family-names: Puga
+        given-names: Diego
+    journal: Review of Economics and Statistics
+    year: 2012
+    volume: 94
+    issue: 1
+    start: 20
+    end: 36
+    doi: 10.1162/REST_a_00161

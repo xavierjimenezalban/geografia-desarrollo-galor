@@ -1,0 +1,13 @@
+"sample","region","spec","estimate","se","ci_low","ci_high","p_value","n","clusters"
+"Todos los países","Resto del mundo","Sin controles",-0.2028463,0.09263586,-0.3857426,-0.01994994,0.02994003,170,
+"Todos los países","África","Sin controles",0.1904962,0.1108018,-0.0282662,0.4092586,0.08743254,170,
+"Todos los países","Diferencia","Sin controles",0.3933425,0.1444245,0.1081968,0.6784882,0.007150184,170,
+"Todos los países","Resto del mundo","Todos los controles",-0.2310554,0.07723675,-0.3836051,-0.07850568,0.00322152,170,
+"Todos los países","África","Todos los controles",0.08954269,0.1003833,-0.1087236,0.287809,0.3737453,170,
+"Todos los países","Diferencia","Todos los controles",0.3205981,0.1266583,0.07043625,0.5707599,0.01234438,170,
+"Sin Seychelles","Resto del mundo","Sin controles",-0.2028463,0.09264246,-0.3857638,-0.01992876,0.02996008,169,
+"Sin Seychelles","África","Sin controles",0.09478245,0.07278576,-0.04892907,0.238494,0.1946589,169,
+"Sin Seychelles","Diferencia","Sin controles",0.2976287,0.1178151,0.06500925,0.5302482,0.01247092,169,
+"Sin Seychelles","Resto del mundo","Todos los controles",-0.2310554,0.07725411,-0.3836468,-0.07846389,0.003231188,169,
+"Sin Seychelles","África","Todos los controles",-0.03214835,0.05375057,-0.1383159,0.0740192,0.5506334,169,
+"Sin Seychelles","Diferencia","Todos los controles",0.198907,0.09411334,0.01301537,0.3847987,0.03614015,169,

@@ -1,0 +1,19 @@
+"outcome","label","region","estimate","se","ci_low","ci_high","p_value","n","clusters"
+"animals","Ganado","África",-0.1772504,0.02882228,-0.2358243,-0.1186765,5.508118e-07,670,35
+"animals","Ganado","Otros continentes",0.03626806,0.03001095,-0.02472152,0.09725765,0.2351953,670,35
+"animals","Ganado","Diferencia",-0.2135185,0.0389445,-0.2926632,-0.1343737,4.053191e-06,670,35
+"plow","Arado","África",-0.000713166,0.01872526,-0.03876748,0.03734115,0.9698421,670,35
+"plow","Arado","Otros continentes",0.06906454,0.03048896,0.007103506,0.1310256,0.02998499,670,35
+"plow","Arado","Diferencia",-0.0697777,0.03493544,-0.1407751,0.001219659,0.05384222,670,35
+"intensive","Agricultura intensiva","África",-0.08963458,0.02201801,-0.1343335,-0.04493564,0.0002541283,673,36
+"intensive","Agricultura intensiva","Otros continentes",-0.01489654,0.04119912,-0.0985352,0.06874212,0.719844,673,36
+"intensive","Agricultura intensiva","Diferencia",-0.07473804,0.04331596,-0.1626741,0.01319802,0.09327324,673,36
+"central","Centralización política","África",-0.1060897,0.0487821,-0.2052269,-0.006952554,0.03669817,651,35
+"central","Centralización política","Otros continentes",0.009601815,0.02713477,-0.04554267,0.06474631,0.7256314,651,35
+"central","Centralización política","Diferencia",-0.1156915,0.05051892,-0.2183583,-0.01302473,0.02834601,651,35
+"female_ag","Mujeres en la agricultura","África",0.2083604,0.06338326,0.07968556,0.3370353,0.002307725,508,36
+"female_ag","Mujeres en la agricultura","Otros continentes",-0.03891234,0.06450795,-0.1698704,0.09204577,0.5502533,508,36
+"female_ag","Mujeres en la agricultura","Diferencia",0.2472728,0.08831671,0.06798031,0.4265652,0.00826562,508,36
+"slavery_indigenous","Esclavitud indígena","África",0.1024173,0.01999145,0.06178979,0.1430448,1.189481e-05,628,35
+"slavery_indigenous","Esclavitud indígena","Otros continentes",-0.002840827,0.04183119,-0.08785204,0.08217039,0.9462537,628,35
+"slavery_indigenous","Esclavitud indígena","Diferencia",0.1052581,0.04883188,0.0060198,0.2044964,0.03828836,628,35
