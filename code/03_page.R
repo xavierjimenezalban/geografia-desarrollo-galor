@@ -29,6 +29,31 @@ mapa <- unlist(lapply(africa, function(p) {
 ru <- leer("ruggedness.csv")
 terreno <- data.frame(ru$country_es, round(ru$rugged, 3), round(ru$rgdppc_2000), ru$cont_africa,
                       ifelse(ru$cont_africa == 1, round(ru$slave_exports), 0))
+# Globos: países del mapa (coordenadas en décimas de grado) y datos de cada uno
+anillos <- function(p) {
+  g <- p$geometry
+  partes <- if (g$type == "MultiPolygon") g$coordinates else list(g$coordinates)
+  lapply(partes, function(q) as.integer(round(10 * unlist(lapply(q[[1]][-1], function(v) c(v[[1]], v[[2]]))))))
+}
+nombres <- c(TWN = "Taiwán", SOL = "Somalia", CYN = "Norte de Chipre")
+paises <- lapply(mundo, function(p) {
+  k <- p$properties$ADM0_A3
+  list(k = k, n = if (k %in% names(nombres)) nombres[[k]] else p$properties$NAME_ES, g = anillos(p))
+})
+# Alto de cada país en el mapa, para colocar su nombre encima. Cero si es muy pequeño y va como punto
+alto <- vapply(paises, function(p) {
+  a <- p$g[[which.max(lengths(p$g))]]
+  diff(range(a[seq(2, length(a), 2)])) / 10 * pi / 180
+}, 0)
+names(alto) <- vapply(paises, `[[`, "", "k")
+co <- haven::read_dta("data/raw/nunn_puga_2012/rugged_data.dta")
+co <- co[match(ru$isocode, co$isocode), ]
+globo <- data.frame(k = ru$isocode, n = ru$country_es, r = round(ru$rugged, 3), y = round(ru$rgdppc_2000),
+                    la = round(as.numeric(co$lat), 1), lo = round(as.numeric(co$lon), 1),
+                    alto = ifelse(ru$isocode %in% names(alto), round(alto[ru$isocode], 2), 0),
+                    dot = as.integer(!ru$isocode %in% names(alto)))
+stopifnot(!anyNA(globo))
+
 ch <- leer("chagas.csv")
 chagas <- data.frame(iso = ch$isocode, n = ch$country_es, inf = round(ch$pct_infected, 2),
                      risk = round(ch$pct_at_risk, 1))
@@ -38,6 +63,7 @@ tse[c("estimate", "ci_low", "ci_high")] <- tse[c("estimate", "ci_low", "ci_high"
 redondear <- function(d) { n <- vapply(d, is.numeric, NA); d[n] <- lapply(d[n], round, 2); d }
 
 piezas <- list(RUG = filas(terreno), CHA = a_json(chagas), AFR = filas(pueblos), MAPA = a_json(mapa),
+               GLO = a_json(globo), MUN = a_json(paises, auto_unbox = TRUE),
                RES = a_json(list(tse = redondear(tse), ter = redondear(r$res$ter))),
                NVERIF = as.character(nrow(r$verif)))
 pagina <- paste(readLines("code/plantilla.html", encoding = "UTF-8"), collapse = "\n")

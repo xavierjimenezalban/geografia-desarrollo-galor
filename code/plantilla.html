@@ -38,7 +38,7 @@ th,td{text-align:right;padding:5px 10px;border-bottom:1px solid var(--grid)}
 th:first-child,td:first-child{text-align:left}
 th{position:sticky;top:0;background:var(--card)}
 .intro{font-size:15.5px;line-height:1.5;max-width:none}
-.temas{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px;scroll-margin-top:12px}
+.temas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px;scroll-margin-top:12px}
 .temas a{display:block;padding:16px 18px;border:2px solid var(--nav);border-radius:12px;background:var(--navs);color:var(--navi);text-decoration:none;font-size:15px;line-height:1.35}
 .temas a b{display:block;font-size:19px;margin-bottom:3px}
 .temas a:hover{box-shadow:0 2px 10px #0003}.temas a[aria-current]{background:var(--nav);color:#fff}
@@ -50,25 +50,46 @@ a:focus-visible{outline:3px solid var(--resto);outline-offset:2px;border-radius:
 .src a{color:inherit}
 circle,line.fit{transition:opacity .35s}
 @media (prefers-reduced-motion:reduce){circle,line.fit{transition:none}}
-@media (max-width:600px){.duo,.temas{grid-template-columns:1fr}.temas a{padding:10px 14px}label{margin-left:0;width:100%}input{flex:1}h1{font-size:25px}}
+.cielo{position:relative;background:#0b1119;border-radius:12px;padding:18px 14px 14px;color:#f1f4f7}
+.globos{display:grid;grid-template-columns:1fr 1fr;gap:14px}.globos h3{font-size:16px;margin:0 0 6px;text-align:center}
+canvas{display:block;width:100%;aspect-ratio:1;touch-action:pan-y;cursor:grab;border-radius:8px}canvas:active{cursor:grabbing}canvas:focus-visible{outline:3px solid var(--resto);outline-offset:2px}
+.esc{display:flex;gap:2px;margin:8px auto 0;max-width:300px}.esc i{flex:1;height:9px}.esc i:first-child{border-radius:4px 0 0 4px}.esc i:last-child{border-radius:0 4px 4px 0}
+.esct{display:flex;justify-content:space-between;max-width:300px;margin:3px auto 0;font-size:13px;color:#b4bec8}
+.pie{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:#b4bec8}.pie button{color:#f1f4f7;border-color:#4a5663;font-size:14px;min-height:36px}.pie i{display:inline-block;width:11px;height:11px;border-radius:3px;background:#3b444e;margin-right:6px}
+.cielo .tip{left:0;top:0;color:var(--ink)}#busca0{width:150px}
+@media (max-width:820px){.temas{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.duo{grid-template-columns:1fr}.temas{gap:8px}.temas a{padding:10px 12px;font-size:14px}.temas a b{font-size:16px}.cielo{padding:14px 8px}.globos{gap:6px}.globos h3{font-size:14px}.esct{font-size:12px}label{margin-left:0;width:100%}input{flex:1}h1{font-size:25px}}
 </style>
 </head>
 <body>
 <main>
 <h1>Geografía y desarrollo: la mosca tsé-tsé, las montañas y el chinchorro</h1>
 <p class="aut">Xavier Jiménez-Albán, Lincoln Flor Rojas y Susana Pilaguano Vega<br><span>Teorías del Desarrollo, Maestría en Economía del Desarrollo, FLACSO Ecuador. Diciembre de 2026</span></p>
-<p class="intro">El capítulo 10 de <em>El viaje de la humanidad</em>, de Oded Galor, sostiene que la geografía influye en el desarrollo de forma directa, como cuando una enfermedad impide criar ganado, y también a través de las instituciones y la cultura. Una misma característica puede perjudicar en un lugar y ayudar en otro. Para verlo con datos escogimos tres temas. En la mosca tsé-tsé y en las montañas repetimos los cálculos de los estudios que él cita. El chinchorro lo añadimos nosotros, para llevar la pregunta a América Latina y a Ecuador.</p>
+<p class="intro">El capítulo 10 de <em>El viaje de la humanidad</em>, de Oded Galor, sostiene que la geografía influye en el desarrollo de forma directa, como cuando una enfermedad impide criar ganado, y también a través de las instituciones y la cultura. Una misma característica puede perjudicar en un lugar y ayudar en otro. Para verlo con datos empezamos con una mirada a todo el mundo y después escogimos tres temas. En la mosca tsé-tsé y en las montañas repetimos los cálculos de los estudios que él cita. El chinchorro lo añadimos nosotros, para llevar la pregunta a América Latina y a Ecuador.</p>
 
 <nav class="temas" aria-label="Temas">
+<a href="#mundo"><b>El mundo</b>¿Más montañas, menos ingreso?</a>
 <a href="#tsetse"><b>La mosca tsé-tsé</b>¿Por qué faltó ganado en parte de África?</a>
 <a href="#montanas"><b>Las montañas</b>¿Siempre frenan el desarrollo?</a>
 <a href="#chagas"><b>El chinchorro</b>¿Se puede reducir una desventaja geográfica?</a>
 </nav>
 
+<section data-tema="mundo">
+<h2>Las montañas y el ingreso en el mundo</h2>
+<p>Los dos globos giran juntos. El de la izquierda muestra qué tan accidentado es el terreno de cada país y el de la derecha, su ingreso por persona en el año 2000.</p>
+<div class="ctrl" id="paradas"><label>Buscar país <input id="busca0" list="paises" autocomplete="off"></label></div>
+<div class="cielo" id="p0"><div class="globos">
+<div><h3>Terreno accidentado</h3><canvas id="g0" tabindex="0" role="img" aria-label="Globo con el terreno accidentado de cada país. Se gira con las flechas del teclado."></canvas><div class="esc" id="e0"></div><div class="esct"><span>Más llano</span><span>Más accidentado</span></div></div>
+<div><h3>Ingreso por persona</h3><canvas id="g1" tabindex="0" role="img" aria-label="Globo con el ingreso por persona de cada país. Se gira con las flechas del teclado."></canvas><div class="esc" id="e1"></div><div class="esct"><span>Más bajo</span><span>Más alto</span></div></div>
+</div><div class="pie"><span><i></i>Sin datos</span><button id="giro"></button></div><div class="tip"></div></div>
+<p class="lee" id="lee0" aria-live="polite"></p>
+<p class="nota">Cada color reúne a una quinta parte de los 170 países. Los globos solo describen; la comparación con más detalle y la tabla con los datos están en <a href="#montanas">Las montañas</a>. Datos de Nunn y Puga (2012). Mapa de Natural Earth.</p>
+</section>
+
 <section data-tema="tsetse">
 <h2>La mosca tsé-tsé y el ganado en África</h2>
 <div class="dice"><p>Según Galor, la mosca tsé-tsé vive solo con cierto calor y humedad, y transmite un parásito que enferma a las personas y mata al ganado. Por eso una franja de África se quedó casi sin animales de cría ni arado, con menos población y menos avance técnico.</p></div>
-<p>Para comprobarlo usamos los datos de Alsan (2015), el estudio que cita Galor. Reúnen 522 pueblos africanos de antes de la colonización e indican si criaban ganado, si usaban el arado y qué tan bueno era su clima para la mosca.</p>
+<p>Para verlo usamos los datos de Alsan (2015), el estudio que cita Galor. Reúnen 522 pueblos africanos de antes de la colonización e indican si criaban ganado, si usaban el arado y qué tan bueno era su clima para la mosca.</p>
 <p><strong>Los datos coinciden con Galor en el caso del ganado:</strong> donde el clima era mejor para la mosca, menos pueblos lo criaban. Con el arado el resultado es menos claro. En el mapa, cada punto es un pueblo. Usa los botones para ver dónde podía vivir la mosca, quién tenía ganado y quién usaba el arado.</p>
 <div class="ctrl" id="tse">
 <button data-v="mosca" aria-pressed="true">Dónde podía vivir la mosca</button>
@@ -98,7 +119,7 @@ circle,line.fit{transition:opacity .35s}
 <section data-tema="montanas" hidden>
 <h2>¿Las montañas frenan el desarrollo?</h2>
 <div class="dice"><p>Según Galor, el terreno accidentado suele perjudicar al desarrollo, porque dificulta el comercio. Pero en África protegió a algunas poblaciones de los cazadores de esclavos, y por eso allí tuvo un efecto beneficioso duradero.</p></div>
-<p>Para comprobarlo usamos los datos de Nunn y Puga (2012), el estudio que cita Galor. Indican qué tan accidentado es el terreno de 170 países y cuál era su ingreso por persona en el año 2000.</p>
+<p>Para verlo usamos los datos de Nunn y Puga (2012), el estudio que cita Galor. Indican qué tan accidentado es el terreno de 170 países y cuál era su ingreso por persona en el año 2000.</p>
 <p><strong>Los datos coinciden con Galor solo en parte:</strong> fuera de África, los países más accidentados suelen ser más pobres, y en África eso no pasa. Que las montañas den allí una ventaja queda menos claro. En el gráfico, cada punto es un país. Hacia la derecha el terreno es más accidentado y hacia arriba hay más ingreso. Usa los botones para cambiar el grupo de países y mira cómo se mueve la línea.</p>
 <div class="ctrl" id="modos">
 <button data-m="todos" aria-pressed="true">Todo el mundo</button>
@@ -273,17 +294,93 @@ $('#p3').onpointerleave=()=>callar($('#p3'));
 document.querySelectorAll('#tse button').forEach(b=>b.onclick=()=>{vis=b.dataset.v;document.querySelectorAll('#tse button').forEach(c=>c.setAttribute('aria-pressed',c===b));callar($('#p3'));dibuja3()});
 tabla($('#t3'),['Clima para la mosca','Pueblos','Con ganado (%)','Con arado (%)'],niv.map((n,i)=>[n,A.filter(a=>a[2]===i).length,num(pct(3,i).p),num(pct(4,i).p)]));
 D.forEach(d=>{const o=document.createElement('option');o.value=d.n;$('#paises').append(o)});
-const pinta={tsetse:dibuja3,chagas:dibuja2,montanas:dibuja1};
+
+// Los dos globos: proyección ortográfica dibujada en canvas
+const mundo=(()=>{
+const D=/*GLO*/,M=/*MUN*/;
+const COL=[['#5c3620','#91502a','#cb7132','#f39d59','#ffdcb6'],['#24486f','#2f6aa8','#4b93dc','#8dbff1','#d9ebfe']],SIN='#3b444e';
+const rad=Math.PI/180,usd=v=>'$'+num(v);
+const P={};D.forEach(d=>P[d.k]=d);
+['r','y'].forEach((c,j)=>[...D].sort((a,b)=>a[c]-b[c]).forEach((d,i,a)=>{d['q'+j]=Math.floor(i*5/a.length);d['p'+j]=a.length-i}));
+const V=(lo,la)=>{const c=Math.cos(la*rad);return[c*Math.cos(lo*rad),c*Math.sin(lo*rad),Math.sin(la*rad)]};
+M.forEach(m=>{m.a=0;m.v=m.g.map(f=>{const o=[];let a=0;for(let i=0;i<f.length;i+=2){o.push(V(f[i]/10,f[i+1]/10));const j=(i+2)%f.length;a+=f[i]*f[j+1]-f[j]*f[i+1]}m.a+=Math.abs(a);return o})});
+M.sort((a,b)=>b.a-a.a);
+const DOT=D.filter(d=>d.dot).map(d=>({k:d.k,v:V(d.lo,d.la)}));
+const GRAT=[];for(let lo=-180;lo<180;lo+=30){const l=[];for(let la=-80;la<=80;la+=5)l.push(V(lo,la));GRAT.push(l)}for(let la=-60;la<=60;la+=30){const l=[];for(let lo=-180;lo<=180;lo+=5)l.push(V(lo,la));GRAT.push(l)}
+let lon=-40,lat=8,sel=null,hov=null,girando=!matchMedia('(prefers-reduced-motion:reduce)').matches,vuelo=null,sucio=true;
+const C=[$('#g0'),$('#g1')];let W=0,R=0,dpr=1;
+function medir(){if(!C[0].clientWidth)return;dpr=Math.min(devicePixelRatio||1,2);W=C[0].clientWidth;R=W/2-9;C.forEach(c=>{c.width=c.height=Math.round(W*dpr)});sucio=true}
+let s0,c0,s1,c1;
+function rot(){s0=Math.sin(lon*rad);c0=Math.cos(lon*rad);s1=Math.sin(lat*rad);c1=Math.cos(lat*rad)}
+// [x, y, profundidad] en un globo de radio 1; y crece hacia abajo
+const pr=v=>{const a=v[0]*c0+v[1]*s0,b=-v[0]*s0+v[1]*c0;return[b,-(v[2]*c1-a*s1),v[2]*s1+a*c1]};
+function anillo(x,vs){
+ const p=vs.map(pr),n=p.length,h=W/2;let s=p.findIndex(q=>q[2]>0);if(s<0)return;
+ const X=q=>h+R*q[0],Y=q=>h+R*q[1],corte=(a,b)=>{const t=a[2]/(a[2]-b[2]),u=a[0]+t*(b[0]-a[0]),w=a[1]+t*(b[1]-a[1]),l=Math.hypot(u,w)||1;return[u/l,w/l]};
+ x.moveTo(X(p[s]),Y(p[s]));let sal=null;
+ for(let i=1;i<=n;i++){const a=p[(s+i-1)%n],b=p[(s+i)%n],va=a[2]>0,vb=b[2]>0;
+  if(va&&vb)x.lineTo(X(b),Y(b));
+  else if(va){const c=corte(a,b);x.lineTo(X(c),Y(c));sal=Math.atan2(c[1],c[0])}
+  else if(vb){const c=corte(a,b),e=Math.atan2(c[1],c[0]);if(sal!==null){let d=e-sal;d=Math.atan2(Math.sin(d),Math.cos(d));x.arc(h,h,R,sal,sal+d,d<0)}x.lineTo(X(c),Y(c));x.lineTo(X(b),Y(b));sal=null}}
+ x.closePath()}
+function trazo(x,m){x.beginPath();m.v.forEach(r=>anillo(x,r))}
+function pintar(){rot();C.forEach((c,j)=>{const x=c.getContext('2d'),h=W/2;x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,W,W);
+ let g=x.createRadialGradient(h,h,R*.97,h,h,R+9);g.addColorStop(0,j?'#5aa2ea99':'#f39d5999');g.addColorStop(1,'#0000');x.fillStyle=g;x.beginPath();x.arc(h,h,R+9,0,7);x.fill();
+ g=x.createRadialGradient(h-R*.35,h-R*.4,R*.1,h,h,R);g.addColorStop(0,'#1d2a38');g.addColorStop(1,'#0f1822');x.fillStyle=g;x.beginPath();x.arc(h,h,R,0,7);x.fill();
+ x.strokeStyle='#ffffff14';x.lineWidth=1;x.beginPath();GRAT.forEach(l=>{let on=false;l.forEach(v=>{const p=pr(v);if(p[2]>0){on?x.lineTo(h+R*p[0],h+R*p[1]):x.moveTo(h+R*p[0],h+R*p[1]);on=true}else on=false})});x.stroke();
+ x.lineJoin='round';
+ M.forEach(m=>{const d=P[m.k];trazo(x,m);x.fillStyle=d?COL[j][d['q'+j]]:SIN;x.fill();x.strokeStyle=m.k==='ATA'?SIN:'#0f1822';x.lineWidth=.7;x.stroke()});
+ DOT.forEach(o=>{const p=pr(o.v);if(p[2]<=0)return;x.beginPath();x.arc(h+R*p[0],h+R*p[1],3.5,0,7);x.fillStyle=COL[j][P[o.k]['q'+j]];x.fill();x.strokeStyle='#0f1822';x.lineWidth=1;x.stroke()});
+ [hov,sel].forEach((k,i)=>{if(!k)return;x.strokeStyle='#fff';x.lineWidth=i?2.2:1.4;const m=M.find(m=>m.k===k),o=DOT.find(o=>o.k===k);if(m){trazo(x,m);x.stroke()}if(o){const p=pr(o.v);if(p[2]>0){x.beginPath();x.arc(h+R*p[0],h+R*p[1],6,0,7);x.stroke()}}});
+ if(sel&&P[sel]){const d=P[sel],p=pr(V(d.lo,d.la));if(p[2]>.15){x.font='600 14px system-ui,sans-serif';x.textAlign='center';x.lineWidth=4;x.strokeStyle='#0b1119';x.fillStyle='#fff';const ty=h+R*p[1]-Math.max(16,d.alto*R*.5+9);x.strokeText(d.n,h+R*p[0],ty);x.fillText(d.n,h+R*p[0],ty)}}
+})}
+function cual(e,c){const b=c.getBoundingClientRect(),x=(e.clientX-b.left-W/2)/R,y=-(e.clientY-b.top-W/2)/R,q=x*x+y*y;if(q>1)return null;rot();
+ for(const o of DOT){const p=pr(o.v);if(p[2]>0&&Math.hypot(p[0]-x,-p[1]-y)*R<9)return o.k}
+ const z=Math.sqrt(1-q),la=Math.asin(y*c1+z*s1)/rad,A=z*c1-y*s1;let lo=lon+Math.atan2(x,A)/rad;lo=((lo+540)%360)-180;
+ for(let i=M.length-1;i>=0;i--)for(const f of M[i].g){let d=false;for(let a=0,b=f.length-2;a<f.length;b=a,a+=2){const ya=f[a+1]/10,yb=f[b+1]/10;if((ya>la)!==(yb>la)&&lo<(f[b]-f[a])/10*(la-ya)/(yb-ya)+f[a]/10)d=!d}if(d)return M[i].k}
+ return null}
+const nom=k=>P[k]?P[k].n:(M.find(m=>m.k===k)||{}).n;
+const ficha=d=>`Terreno: ${num(d.r,2)} (puesto ${d.p0} de ${D.length}). Ingreso: ${usd(d.y)} (puesto ${d.p1}).`;
+const INI='Si las montañas frenaran siempre el desarrollo, los países que más brillan en un globo estarían apagados en el otro. A veces pasa, pero no siempre. Prueba con Suiza y después con Nepal.';
+const veces=(a,b)=>Math.round(P[a].y/P[b].y);
+const T={ECU:'Queda en la mitad de la tabla en terreno, aunque tenga los Andes. El dato es un promedio de todo el país y junta la Sierra con la Costa y la Amazonía.',
+CHE:'Es de los países más accidentados y también de los más ricos. Las montañas no le impidieron desarrollarse.',
+NPL:`Es un poco más accidentado que Suiza, pero su ingreso es unas ${veces("CHE","NPL")} veces menor. Con un terreno parecido, el resultado es muy distinto.`,
+NLD:'Es casi plano y tiene un ingreso parecido al de Suiza.',
+NER:`También es muy llano, pero su ingreso es unas ${veces("NLD","NER")} veces menor que el de Países Bajos. Un terreno fácil tampoco asegura el desarrollo.`,
+LSO:'Es el país más accidentado de los 170. Su ingreso supera al de buena parte de África, aunque un solo caso no prueba que las montañas ayuden.'};
+function elegir(k,volar=true){sel=k;girando=false;bgiro();document.querySelectorAll('#paradas button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));
+ const d=P[k];$('#lee0').innerHTML=!k?INI:d?`<b>${d.n}.</b> ${ficha(d)} ${T[k]||''}`:`<b>${nom(k)}.</b> Sin datos.`;
+ if(volar&&d){let dl=((d.lo-lon+540)%360)-180;const t=Math.max(-50,Math.min(50,d.la*.85));if(matchMedia('(prefers-reduced-motion:reduce)').matches){lon+=dl;lat=t}else vuelo={t0:performance.now(),a:lon,b:lon+dl,c:lat,d:t,ms:700+Math.abs(dl)*5}}sucio=true}
+function bgiro(){$('#giro').textContent=girando?'Detener el giro':'Girar'}
+['ECU','CHE','NPL','NLD','NER','LSO'].forEach(k=>{const b=document.createElement('button');b.textContent=P[k].n;b.dataset.k=k;b.setAttribute('aria-pressed','false');b.onclick=()=>elegir(k);$('#paradas').insertBefore(b,$('#paradas').querySelector('label'))});
+$('#giro').onclick=()=>{girando=!girando;vuelo=null;bgiro()};
+$('#busca0').oninput=e=>{const d=D.find(d=>llano(d.n)===llano(e.target.value));if(d)elegir(d.k)};
+C.forEach(c=>{let ag=null,mov=0;
+ c.onpointerdown=e=>{ag=[e.clientX,e.clientY,lon,lat];mov=0;vuelo=null;c.setPointerCapture(e.pointerId)};
+ c.onpointermove=e=>{if(ag){const dx=e.clientX-ag[0],dy=e.clientY-ag[1];mov=Math.max(mov,Math.hypot(dx,dy));if(mov>4){girando=false;bgiro();lon=ag[2]-dx/R/rad;lat=Math.max(-80,Math.min(80,ag[3]+dy/R/rad));sucio=true;$('#p0 .tip').style.opacity=0}return}
+  const k=cual(e,c);if(k!==hov){hov=k;sucio=true}const t=$('#p0 .tip');if(!k){t.style.opacity=0;return}const d=P[k];t.innerHTML=`<b>${nom(k)}</b>`+(d?`Terreno: ${num(d.r,2)}<br>Ingreso: ${usd(d.y)}`:'Sin datos');const b=$('#p0').getBoundingClientRect();let x=e.clientX-b.left+14;if(x+t.offsetWidth>b.width-6)x=e.clientX-b.left-t.offsetWidth-14;t.style.transform=`translate(${Math.max(4,x)}px,${e.clientY-b.top+14}px)`;t.style.opacity=1};
+ c.onpointerup=e=>{if(ag&&mov<=4){const k=cual(e,c);if(k)elegir(k,false)}ag=null};c.onpointercancel=()=>{ag=null};
+ c.onpointerleave=()=>{hov=null;$('#p0 .tip').style.opacity=0;sucio=true};
+ c.onkeydown=e=>{const d={ArrowLeft:[-8,0],ArrowRight:[8,0],ArrowUp:[0,8],ArrowDown:[0,-8]}[e.key];if(!d)return;e.preventDefault();girando=false;vuelo=null;bgiro();lon+=d[0];lat=Math.max(-80,Math.min(80,lat+d[1]));sucio=true}});
+COL.forEach((c,j)=>$('#e'+j).innerHTML=c.map(v=>`<i style="background:${v}"></i>`).join(''));
+let ant=0;function paso(t){const dt=Math.min(60,t-ant);ant=t;
+ if(vuelo){const u=Math.min(1,(t-vuelo.t0)/vuelo.ms),s=u<.5?4*u*u*u:1-Math.pow(-2*u+2,3)/2;if(u>=0){lon=vuelo.a+(vuelo.b-vuelo.a)*s;lat=vuelo.c+(vuelo.d-vuelo.c)*s}if(u>=1)vuelo=null;sucio=true}
+ else if(girando){lon+=dt*.008;sucio=true}
+ if(sucio&&C[0].offsetParent){sucio=false;pintar()}requestAnimationFrame(paso)}
+new ResizeObserver(medir).observe(C[0]);medir();bgiro();$('#lee0').innerHTML=INI;
+requestAnimationFrame(paso);return medir})();
+const pinta={mundo,tsetse:dibuja3,chagas:dibuja2,montanas:dibuja1};
 const ops={mosca:'tsetse',gan:'tsetse',ara:'tsetse',todos:'montanas',resto:'montanas',africa:'montanas'};
 let tema;
-function abre(){const h=location.hash.slice(1),t=pinta[h]?h:ops[h]||'tsetse';
+function abre(){const h=location.hash.slice(1),t=pinta[h]?h:ops[h]||'mundo';
  if(grupo[h]){modo=h;lin={...R[h]};document.querySelectorAll('#modos button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===h))}
  if(ops[h]==='tsetse'){vis=h;document.querySelectorAll('#tse button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===h))}
  document.querySelectorAll('[data-tema]').forEach(s=>s.hidden=s.dataset.tema!==t);
  document.querySelectorAll('.temas a').forEach(a=>a.hash==='#'+t?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  tema=t;pinta[t]()}
 addEventListener('hashchange',abre);abre();
-let an=innerWidth;addEventListener('resize',()=>{if(innerWidth!==an){an=innerWidth;['#p1','#p2','#p3'].forEach(p=>callar($(p)));pinta[tema]()}});
+let an=innerWidth;addEventListener('resize',()=>{if(innerWidth!==an){an=innerWidth;['#p0','#p1','#p2','#p3'].forEach(p=>callar($(p)));pinta[tema]()}});
 </script>
 </body>
 </html>

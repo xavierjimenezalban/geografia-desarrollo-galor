@@ -235,7 +235,7 @@ la Costa. Las cifras de Chagas son estimaciones y tienen más de diez años.
 
 # Datos y programas {-}
 
-Los datos, los programas en R y la página interactiva acompañan a este informe. Comparamos
-`r nrow(r$verif)` resultados con los que publicaron los autores y los `r nrow(r$verif)` coinciden.
+Los datos y los programas están en [github.com/xavierjimenezalban/geografia-desarrollo-galor](https://github.com/xavierjimenezalban/geografia-desarrollo-galor).
+Comparamos `r nrow(r$verif)` resultados con los que publicaron los autores y los `r nrow(r$verif)` coinciden.
 
 # Referencias {-}
