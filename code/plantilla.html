@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Geografía y desarrollo: la mosca tsé-tsé, las montañas y el chinchorro</title>
+<title>Geografía y desarrollo: las montañas, la mosca tsé-tsé y el chinchorro</title>
 <style>
 :root{color-scheme:light;--bg:#f6f5f2;--card:#fff;--ink:#191919;--ink2:#5f5f5f;--grid:#e6e6e3;--axis:#b9b9b5;--resto:#257de0;--africa:#f47230;--fade:#cfcfcb;--mute:#b4b4b0;--t0:#ee9c6e;--t1:#dc6f35;--t2:#b04c18;--t3:#7c330c;--si:#008a17;--tierra:#efeeea;--btn:#191919;--btnink:#fff;--nav:#1d5fb0;--navs:#dfeafa;--navi:#174b8b}
 @media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#111;--card:#191919;--ink:#efefef;--ink2:#a5a5a5;--grid:#2c2c2c;--axis:#555;--resto:#338ced;--africa:#e76624;--fade:#444;--mute:#666;--t0:#ffd2b5;--t1:#f0935f;--t2:#cc632b;--t3:#96400f;--si:#0aac23;--tierra:#262626;--btn:#efefef;--btnink:#191919;--nav:#2a6cc0;--navs:#1a2c44;--navi:#b9d5f8}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:900px;margin:0 auto;padding:32px 16px 48px}
-h1{font-size:28px;line-height:1.2;margin:0 0 10px}
+h1{font-size:24px;line-height:1.2;margin:0 0 10px}
 h2{font-size:22px;line-height:1.3;margin:0 0 8px}
 p{margin:0 0 12px}
 section a{color:inherit}.lee+p{margin-top:16px}h3{font-size:17px;margin:22px 0 4px}.nota{font-size:15px;color:var(--ink2)}.lim li{margin-bottom:8px}.lim{padding-left:20px}.aut{font-weight:600;margin-bottom:12px}.aut span{font-weight:400;font-size:15px;color:var(--ink2)}
@@ -21,7 +21,7 @@ button[aria-pressed=true]{background:var(--btn);color:var(--btnink);border-color
 button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--resto);outline-offset:2px}
 label{font-size:15px;color:var(--ink2);margin-left:auto;display:flex;gap:8px;align-items:center}
 input{font:inherit;font-size:16px;min-height:40px;padding:6px 10px;border:1px solid var(--axis);border-radius:8px;background:transparent;color:var(--ink);width:190px}
-.duo{display:grid;grid-template-columns:3fr 2fr;gap:24px;align-items:center}.leg{flex-wrap:wrap;min-height:24px;display:flex;gap:18px;font-size:14px;color:var(--ink2);margin:4px 0}
+.duo{display:grid;grid-template-columns:3fr 2fr;gap:24px;align-items:center}.leg{flex-wrap:wrap;align-items:center;min-height:24px;display:flex;gap:18px;font-size:14px;color:var(--ink2);margin:4px 0}
 .leg i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px}
 .plot{position:relative}
 svg{display:block;width:100%;overflow:visible}
@@ -58,12 +58,12 @@ canvas{display:block;width:100%;aspect-ratio:1;touch-action:pan-y;cursor:grab;bo
 .pie{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:#b4bec8}.pie button{color:#f1f4f7;border-color:#4a5663;font-size:14px;min-height:36px}.pie i{display:inline-block;width:11px;height:11px;border-radius:3px;background:#a9adb0;margin-right:6px}
 .cielo .tip{left:0;top:0;color:var(--ink)}#busca0{width:150px}
 @media (max-width:820px){.temas{grid-template-columns:1fr 1fr}}
-@media (max-width:600px){.duo{grid-template-columns:1fr}.temas{gap:8px}.temas a{padding:10px 12px;font-size:14px}.temas a b{font-size:16px}.cielo{padding:14px 8px}.globos{gap:6px}.globos h3{font-size:14px}.esct{font-size:12px}label{margin-left:0;width:100%}input{flex:1}h1{font-size:25px}}
+@media (max-width:600px){.duo{grid-template-columns:1fr}.temas{gap:8px}.temas a{padding:10px 12px;font-size:14px}.temas a b{font-size:16px}.cielo{padding:14px 8px}.globos{gap:6px}.globos h3{font-size:14px}.esct{font-size:12px}label{margin-left:0;width:100%}input{flex:1}h1{font-size:22px}}
 </style>
 </head>
 <body>
 <main>
-<h1>Geografía y desarrollo: la mosca tsé-tsé, las montañas y el chinchorro</h1>
+<h1>Geografía y desarrollo: las montañas, la mosca tsé-tsé y el chinchorro</h1>
 <p class="aut">Xavier Jiménez-Albán, Lincoln Flor Rojas y Susana Pilaguano Vega<br><span>Teorías del Desarrollo, Maestría en Economía del Desarrollo, FLACSO Ecuador. Diciembre de 2026</span></p>
 <p class="intro">El capítulo 10 de <em>El viaje de la humanidad</em>, de Oded Galor, sostiene que la geografía influye en el desarrollo de forma directa, como cuando una enfermedad impide criar ganado, y también a través de las instituciones y la cultura. Una misma característica puede perjudicar en un lugar y ayudar en otro. Empezamos con los datos de todo el mundo y seguimos con tres temas. En las montañas y en la mosca tsé-tsé repetimos los cálculos de los estudios que él cita. El chinchorro lo añadimos nosotros, para comparar la mosca tsé-tsé con un caso de América Latina y de Ecuador.</p>
 
@@ -77,7 +77,7 @@ canvas{display:block;width:100%;aspect-ratio:1;touch-action:pan-y;cursor:grab;bo
 <section data-tema="mundo">
 <h2>Las montañas y el ingreso en el mundo</h2>
 <div class="dice"><p>Según Galor, los terrenos muy accidentados y los climas inestables suelen perjudicar al desarrollo. Tampoco ayuda no tener salida al mar: la mayoría de los países sin litoral son pobres, aunque hay excepciones, como Austria y Suiza.</p></div>
-<p>El globo de la izquierda muestra qué tan accidentado es el terreno de cada país y el de la derecha, su ingreso por persona en el año 2000.</p>
+<p>El globo de la izquierda muestra qué tan accidentado es el terreno de cada país, es decir, cuántas montañas y desniveles tiene, y el de la derecha, su ingreso por persona en el año 2000.</p>
 <div class="ctrl" id="paradas"><label>Buscar país <input id="busca0" list="paises" autocomplete="off"></label></div>
 <div class="cielo" id="p0"><div class="globos">
 <div><h3>Terreno accidentado</h3><canvas id="g0" tabindex="0" role="img" aria-label="Globo con el terreno accidentado de cada país. Se gira con las flechas del teclado."></canvas><div class="esc" id="e0"></div><div class="esct"><span>Más llano</span><span>Más accidentado</span></div></div>
@@ -100,10 +100,11 @@ canvas{display:block;width:100%;aspect-ratio:1;touch-action:pan-y;cursor:grab;bo
 <button data-m="todos" aria-pressed="true">Todo el mundo</button>
 <button data-m="resto" aria-pressed="false">Sin África</button>
 <button data-m="africa" aria-pressed="false">Solo África</button>
+<button data-m="trata" aria-pressed="false">La trata de esclavos</button>
 <label>Buscar país <input id="busca" list="paises" value="Ecuador" autocomplete="off"></label>
 <datalist id="paises"></datalist>
 </div>
-<div class="leg"><span><i style="background:var(--africa)"></i>África</span><span><i style="background:var(--resto)"></i>Resto del mundo</span></div>
+<div class="leg" id="leg1"></div>
 <div class="plot" id="p1"><svg role="img" aria-label="Diagrama de dispersión: terreno accidentado e ingreso por persona en 170 países"></svg><div class="tip"></div></div>
 <p class="lee" id="lee1" aria-live="polite"></p>
 <p id="lee6"></p>
@@ -116,7 +117,7 @@ canvas{display:block;width:100%;aspect-ratio:1;touch-action:pan-y;cursor:grab;bo
 <li>Los controles descartan algunas explicaciones, pero no todas.</li>
 </ul>
 <h3>Datos</h3>
-<p>Nunn, N. y Puga, D. (2012), «Ruggedness: The Blessing of Bad Geography in Africa», <em>Review of Economics and Statistics</em>, 94(1). Datos en <a href="https://diegopuga.org/data/rugged/">diegopuga.org/data/rugged</a>. El ingreso es el PIB real por persona del año 2000 (Banco Mundial), en dólares internacionales y en escala logarítmica. El terreno se mide con un índice en cientos de metros, de 0 (llano) a más de 6 (muy accidentado). Son 170 países con los dos datos. La línea es una regresión simple, sin otras variables.</p>
+<p>Nunn, N. y Puga, D. (2012), «Ruggedness: The Blessing of Bad Geography in Africa», <em>Review of Economics and Statistics</em>, 94(1). Datos en <a href="https://diegopuga.org/data/rugged/">diegopuga.org/data/rugged</a>. El ingreso es el PIB real por persona del año 2000 (Banco Mundial), en dólares internacionales y en escala logarítmica. El terreno se mide con un índice en cientos de metros, de 0 (llano) a más de 6 (muy accidentado). Son 170 países con los dos datos. El número de personas esclavizadas es una estimación para los años 1400 a 1900 que viene en la misma base y procede de Nunn (2008), «The Long-Term Effects of Africa’s Slave Trades», <em>Quarterly Journal of Economics</em>, 123(1). Aquí lo dividimos entre la superficie de cada país. La línea es una regresión simple, sin otras variables.</p>
 </div>
 </section>
 
@@ -192,14 +193,14 @@ canvas{display:block;width:100%;aspect-ratio:1;touch-action:pan-y;cursor:grab;bo
 </section>
 </main>
 <script>
-const D=/*RUG*/.map(a=>({n:a[0],x:a[1],g:a[2],a:a[3],s:a[4]}));
+const D=/*RUG*/.map(a=>({n:a[0],x:a[1],g:a[2],a:a[3],s:a[4],t:a[5]}));
 const C=/*CHA*/;
 const $=s=>document.querySelector(s),NS='http://www.w3.org/2000/svg';
 const el=(t,o={},p)=>{const e=document.createElementNS(NS,t);for(const k in o)e.setAttribute(k,o[k]);if(p)p.append(e);return e};
 const txt=(p,x,y,s,o={})=>{const e=el('text',{x,y,...o},p);e.textContent=s;return e};
 const num=(v,d=0)=>{const s=v.toFixed(d).split('.');s[0]=s[0].replace(/\B(?=(\d{3})+$)/g,'\u00a0');return s.join(',')};
 const lento=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const grupo={todos:()=>true,resto:d=>!d.a,africa:d=>d.a};
+const grupo={todos:()=>true,resto:d=>!d.a,africa:d=>d.a,trata:d=>d.a};
 function recta(S){const n=S.length,y=S.map(d=>Math.log(d.g)),mx=S.reduce((s,d)=>s+d.x,0)/n,my=y.reduce((s,v)=>s+v,0)/n;
  let a=0,b=0;S.forEach((d,i)=>{a+=(d.x-mx)*(y[i]-my);b+=(d.x-mx)**2});const p=a/b;return{n,p,c:my-p*mx,x0:Math.min(...S.map(d=>d.x)),x1:Math.max(...S.map(d=>d.x))}}
 const R={};for(const k in grupo)R[k]=recta(D.filter(grupo[k]));
@@ -207,10 +208,15 @@ const frase={
  todos:`Con los ${R.todos.n} países juntos la línea sale plana. Parece que las montañas no tienen nada que ver con el ingreso. Pero si separas África del resto, sale otra cosa.`,
  resto:`Fuera de África, los países más accidentados suelen ser más pobres. Por cada punto más en el índice, el ingreso es alrededor de ${Math.round((1-Math.exp(R.resto.p))*100)} % menor. Tiene sentido: cuesta más cultivar, construir y comerciar. Suiza y Austria son excepciones conocidas.`,
  africa:`En África pasa lo contrario, la línea sube. Según Nunn y Puga, las montañas sirvieron de refugio frente a los cazadores de esclavos, y esa ventaja todavía se nota. Este gráfico por sí solo no lo prueba: son ${R.africa.n} países muy dispersos y Seychelles, una isla rica, empuja la línea hacia arriba.`};
-const marcas={todos:['Suiza','Lesoto','Estados Unidos'],resto:['Suiza','Austria','Estados Unidos','Nepal'],africa:['Lesoto','Ruanda','Angola','Seychelles']};
+const mediana=v=>{v=[...v].sort((a,b)=>a-b);const n=v.length;return n%2?v[(n-1)/2]:(v[n/2-1]+v[n/2])/2};
+{const F=D.filter(d=>d.a),mx=mediana(F.map(d=>d.x)),mt=mediana(F.map(d=>d.t)),tr=f=>mediana(F.filter(f).map(d=>d.t)),ing=f=>'$'+num(Math.round(mediana(F.filter(f).map(d=>d.g))/100)*100);
+frase.trata=`El círculo es más grande donde salieron más personas esclavizadas entre 1400 y 1900, según la superficie del país. En la mitad más llana de África, la mediana es de ${num(tr(d=>d.x<=mx))} personas por cada 100 km². En la mitad más accidentada no llega a 1. Los países con más trata son hoy más pobres: su ingreso mediano era de unos ${ing(d=>d.t>mt)} en el año 2000, frente a ${ing(d=>d.t<=mt)} en los demás. Galor dice lo mismo, aunque el gráfico por sí solo no prueba que la causa sea la trata.`;
+if(tr(d=>d.x>mx)>=1)throw Error('revisar frase de la trata')}
+const radio=d=>modo==='trata'?Math.sqrt(8+d.t*.6):4.8;
+const marcas={trata:['Ghana','Angola','Etiopía','Lesoto','Ruanda','Seychelles'],todos:['Suiza','Lesoto','Estados Unidos'],resto:['Suiza','Austria','Estados Unidos','Nepal'],africa:['Lesoto','Ruanda','Angola','Seychelles']};
 let modo='todos',sel='Ecuador',lin={...R.todos},G={},raf;
 function nota(d){const r=[];r.push([d.n]);r.push(['Ingreso por persona: $'+num(d.g)]);r.push(['Terreno accidentado: '+num(d.x,2)]);
- if(d.a)r.push([d.s?'Personas esclavizadas que salieron: '+num(d.s):'Sin registro de salida de personas esclavizadas']);return r.map(a=>a[0])}
+ if(d.a)r.push([d.s?'Personas esclavizadas que salieron: '+num(d.s)+(d.t>=1?', '+num(d.t)+' por cada 100 km²':''):'Sin registro de salida de personas esclavizadas']);return r.map(a=>a[0])}
 function tip(box,lines,x,y){const t=box.querySelector('.tip');t.textContent='';lines.forEach((s,i)=>{const e=document.createElement(i?'div':'b');e.textContent=s;t.append(e)});
  t.style.opacity=1;const w=t.offsetWidth,h=t.offsetHeight,W=box.clientWidth;t.style.left=Math.max(0,Math.min(W-w,x+14+w>W?x-w-14:x+14))+'px';t.style.top=Math.max(0,y-h-10)+'px'}
 const callar=b=>b.querySelector('.tip').style.opacity=0;
@@ -222,13 +228,14 @@ function dibuja1(){
  el('line',{x1:m.l,x2:W-m.r,y1:H-m.b,y2:H-m.b,stroke:'var(--axis)'},s);
  txt(s,m.l,13,'Ingreso por persona, año 2000');txt(s,W-m.r,H-4,'Terreno más accidentado →',{'text-anchor':'end'});
  const ok=grupo[modo];
- [...D].sort((a,b)=>(ok(a)?1:0)-(ok(b)?1:0)).forEach(d=>el('circle',{cx:X(d.x),cy:Y(Math.log(d.g)),r:ok(d)?4.8:3,fill:ok(d)?(d.a?'var(--africa)':'var(--resto)'):'var(--fade)',stroke:'var(--card)','stroke-width':1.2,opacity:ok(d)?.9:.45},s));
+ const tra=modo==='trata';[...D].filter(d=>!tra||d.a).sort((a,b)=>(ok(a)?1:0)-(ok(b)?1:0)||(tra?b.t-a.t:0)).forEach(d=>el('circle',{cx:X(d.x),cy:Y(Math.log(d.g)),r:ok(d)?radio(d):3,fill:ok(d)?(d.a?'var(--africa)':'var(--resto)'):'var(--fade)',stroke:'var(--card)','stroke-width':1.2,opacity:ok(d)?(tra?.75:.9):.45},s));
  G.l=el('line',{class:'fit',stroke:'var(--ink)','stroke-width':2.5,'stroke-linecap':'round'},s);pon();
  const puestos=[];const rot=(n,f)=>{const d=D.find(d=>d.n===n);if(!d||(!f&&!ok(d)))return;const x=X(d.x),y=Y(Math.log(d.g));
-  if(f)el('circle',{cx:x,cy:y,r:8,fill:'none',stroke:'var(--ink)','stroke-width':2},s);
-  const w=n.length*7.6,der=x+12+w>W-m.r;let yy=y+4;if(puestos.some(p=>Math.abs(p[1]-yy)<15&&Math.abs(p[0]-x)<w+20)){if(!f)return;yy+=16}puestos.push([x,yy]);
-  txt(s,der?x-12:x+12,yy,n,{class:'l','text-anchor':der?'end':'start'})};
+  if(f)el('circle',{cx:x,cy:y,r:radio(d)+3.2,fill:'none',stroke:'var(--ink)','stroke-width':2},s);
+  const w=n.length*7.6,sep=Math.max(12,radio(d)+5),der=x+sep+w>W-m.r;let yy=y+4;if(puestos.some(p=>Math.abs(p[1]-yy)<15&&Math.abs(p[0]-x)<w+20)){if(!f)return;yy+=16}puestos.push([x,yy]);
+  txt(s,der?x-sep:x+sep,yy,n,{class:'l','text-anchor':der?'end':'start'})};
  const ds=D.find(d=>d.n===sel);if(ds&&ok(ds))rot(sel,1);marcas[modo].forEach(n=>n!==sel&&rot(n,0));
+ $('#leg1').innerHTML=tra?'<span>Personas por cada 100 km²:</span>'+[[0,'casi ninguna'],[100,'100'],[400,'400']].map(([t,n])=>{const z=2*radio({t});return`<span><i style="background:var(--africa);width:${z}px;height:${z}px;vertical-align:middle"></i>${n}</span>`}).join(''):'<span><i style="background:var(--africa)"></i>África</span><span><i style="background:var(--resto)"></i>Resto del mundo</span>';
  $('#lee1').textContent=frase[modo];
 }
 function pon(){const{X,Y,l}=G;l.setAttribute('x1',X(lin.x0));l.setAttribute('x2',X(lin.x1));l.setAttribute('y1',Y(lin.c+lin.p*lin.x0));l.setAttribute('y2',Y(lin.c+lin.p*lin.x1))}
@@ -262,7 +269,7 @@ function dibuja2(){
  $('#lee2').textContent=frase2[clave]}
 document.querySelectorAll('#chag button').forEach(b=>b.onclick=()=>{clave=b.dataset.k;document.querySelectorAll('#chag button').forEach(c=>c.setAttribute('aria-pressed',c===b));callar($('#p2'));dibuja2()});
 function tabla(t,cab,fil){const h=t.createTHead().insertRow();cab.forEach(c=>{const e=document.createElement('th');e.textContent=c;h.append(e)});const b=t.createTBody();fil.forEach(f=>{const r=b.insertRow();f.forEach(c=>r.insertCell().textContent=c)})}
-tabla($('#t1'),['País','Terreno','Ingreso ($)','Región'],D.map(d=>[d.n,num(d.x,2),num(d.g),d.a?'África':'Resto']));
+tabla($('#t1'),['País','Terreno','Ingreso ($)','Región','Personas esclavizadas, 1400-1900','Por cada 100 km²'],D.map(d=>[d.n,num(d.x,2),num(d.g),d.a?'África':'Resto',d.a?num(d.s):'–',d.a?num(d.t,1):'–']));
 tabla($('#t2'),['País','En riesgo (%)','Infectados (%)'],C.map(d=>[d.n,num(d.risk,1),num(d.inf,2)]).sort((a,b)=>a[0].localeCompare(b[0],'es')));
 
 const A=/*AFR*/,T=/*MAPA*/,RES=/*RES*/;
@@ -376,7 +383,7 @@ let ant=0;function paso(t){const dt=Math.min(60,t-ant);ant=t;
 new ResizeObserver(medir).observe(C[0]);medir();bgiro();$('#lee0').innerHTML=INI;
 requestAnimationFrame(paso);return medir})();
 const pinta={mundo,tsetse:dibuja3,chagas:dibuja2,montanas:dibuja1};
-const ops={mosca:'tsetse',gan:'tsetse',ara:'tsetse',todos:'montanas',resto:'montanas',africa:'montanas'};
+const ops={mosca:'tsetse',gan:'tsetse',ara:'tsetse',todos:'montanas',resto:'montanas',africa:'montanas',trata:'montanas'};
 let tema;
 function abre(){const h=location.hash.slice(1),t=pinta[h]?h:ops[h]||'mundo';
  if(grupo[h]){modo=h;lin={...R[h]};document.querySelectorAll('#modos button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===h))}

@@ -27,8 +27,13 @@ mapa <- unlist(lapply(africa, function(p) {
 }), recursive = FALSE)
 
 ru <- leer("ruggedness.csv")
+co <- haven::read_dta("data/raw/nunn_puga_2012/rugged_data.dta")
+co <- co[match(ru$isocode, co$isocode), ]
+# Personas esclavizadas por cada 100 km2 (la superficie viene en miles de hectáreas)
+trata <- ifelse(ru$cont_africa == 1, round(ru$slave_exports / co$land_area * 10, 2), 0)
+stopifnot(!anyNA(trata))
 terreno <- data.frame(ru$country_es, round(ru$rugged, 3), round(ru$rgdppc_2000), ru$cont_africa,
-                      ifelse(ru$cont_africa == 1, round(ru$slave_exports), 0))
+                      ifelse(ru$cont_africa == 1, round(ru$slave_exports), 0), trata)
 # Globos: países del mapa (coordenadas en décimas de grado) y datos de cada uno
 anillos <- function(p) {
   g <- p$geometry
@@ -46,8 +51,6 @@ alto <- vapply(paises, function(p) {
   diff(range(a[seq(2, length(a), 2)])) / 10 * pi / 180
 }, 0)
 names(alto) <- vapply(paises, `[[`, "", "k")
-co <- haven::read_dta("data/raw/nunn_puga_2012/rugged_data.dta")
-co <- co[match(ru$isocode, co$isocode), ]
 globo <- data.frame(k = ru$isocode, n = ru$country_es, r = round(ru$rugged, 3), y = round(ru$rgdppc_2000),
                     la = round(as.numeric(co$lat), 1), lo = round(as.numeric(co$lon), 1),
                     alto = ifelse(ru$isocode %in% names(alto), round(alto[ru$isocode], 2), 0),

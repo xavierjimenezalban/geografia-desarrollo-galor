@@ -1,4 +1,4 @@
-# Geografía y desarrollo: la mosca tsé-tsé, las montañas y el chinchorro
+# Geografía y desarrollo: las montañas, la mosca tsé-tsé y el chinchorro
 
 Datos, código, informe y página interactiva sobre el capítulo 10 de *El viaje de la humanidad*, de
 Oded Galor (2022), «La sombra de la geografía».
@@ -171,8 +171,8 @@ on 2010 estimates. *Weekly Epidemiological Record*, 90(6), 33-43.
 
 ## Cómo citar
 
-Jiménez-Albán, X., Flor Rojas, L. y Pilaguano Vega, S. (2026). *Geografía y desarrollo: la mosca tsé-tsé, las
-montañas y el chinchorro* [trabajo de la materia Teorías del Desarrollo, FLACSO Ecuador].
+Jiménez-Albán, X., Flor Rojas, L. y Pilaguano Vega, S. (2026). *Geografía y desarrollo: las montañas, la
+mosca tsé-tsé y el chinchorro* [trabajo de la materia Teorías del Desarrollo, FLACSO Ecuador].
 
 Si usa los datos, cite también a sus autores originales.
 

@@ -1,5 +1,5 @@
 ---
-title: "Geografía y desarrollo: la mosca tsé-tsé, las montañas y el chinchorro"
+title: "Geografía y desarrollo: las montañas, la mosca tsé-tsé y el chinchorro"
 subtitle: "Dos ejemplos de Galor (2022) vistos con datos y un caso de América Latina"
 author:
   - Xavier Jiménez-Albán
@@ -56,7 +56,7 @@ geográfica puede perjudicar o ayudar según el lugar y la época.
 
 El libro es de divulgación y no muestra las estimaciones. Aquí volvemos a los dos estudios en que se
 apoyan esos ejemplos, el de @alsan2015 y el de @nunnpuga2012, para ver qué tan firmes son. Después
-llevamos la pregunta a América Latina con el mal de Chagas, que no aparece en el capítulo. Lo causa un
+añadimos un caso de América Latina, el mal de Chagas, que no aparece en el capítulo. Lo causa un
 parásito del mismo género que el de la enfermedad del sueño y lo transmite el chinchorro.
 
 # Datos
@@ -70,7 +70,8 @@ modo que un punto equivale a una desviación estándar. Un segundo archivo reún
 
 **Terreno accidentado.** Los datos de @nunnpuga2012 cubren `r te("África", sin)$n` países con
 información completa, 49 de ellos africanos. El índice de terreno mide las diferencias de altitud entre
-puntos vecinos, en cientos de metros. El ingreso es el PIB real por persona del año 2000.
+puntos vecinos, en cientos de metros. El ingreso es el PIB real por persona del año 2000, en dólares
+internacionales.
 
 **Mal de Chagas.** Tomamos las estimaciones de la Organización Mundial de la Salud para 2010 [@oms2015].
 Calculamos los porcentajes con los recuentos de personas y la población, porque la columna de
