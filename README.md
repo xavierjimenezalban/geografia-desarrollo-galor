@@ -7,7 +7,7 @@ Oded Galor (2022), «La sombra de la geografía».
 Teorías del Desarrollo, Maestría en Economía del Desarrollo, FLACSO Ecuador. Diciembre de 2026.
 
 - **Página interactiva:** [`docs/index.html`](docs/index.html), con dos globos que comparan el terreno y el ingreso de
-  170 países (`#mundo`) y una parte para cada tema: la mosca tsé-tsé (`#tsetse`), las montañas (`#montanas`) y el chinchorro (`#chagas`)
+  170 países (`#mundo`) y una parte para cada tema: las montañas (`#montanas`), la mosca tsé-tsé (`#tsetse`) y el chinchorro (`#chagas`)
 - **Informe:** [`docs/informe.pdf`](docs/informe.pdf)
 
 ## Resumen
